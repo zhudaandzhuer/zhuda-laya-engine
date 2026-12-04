@@ -22,7 +22,8 @@ Importer and draws checked on a desktop with both backends.
 
 For every authored model. For geometry made by a program (props from parameters,
 boxes, lathes, terrain) take [film-as-data](film-as-data.md) or
-[procedural assets](../procedural-assets.md) instead. For a 2D character take
+[procedural assets](../procedural-assets.md) instead. For hard-surface models an agent writes as
+text (buildings, props, a diorama) take [model-from-forma](model-from-forma.md) up to the GLB. For a 2D character take
 [spine-character](spine-character.md). A VRM 1.0 avatar (`.vrm`) is a model from
 a DCC tool too: load it this way, then give it to `ZhudaVrm` ([VRM](../vrm.md)).
 
