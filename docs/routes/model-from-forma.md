@@ -13,9 +13,9 @@ mounted in a game or film scene.
 - **Kind:** workflow
 - **For:** Building a prop, a building or a diorama from text with the forma CLI instead of a DCC tool: getting forma, writing the model through a generator, passing forma's strict check, previews, export, and preparing the GLB for the engine.
 - **Checked on:** desktop WebGL; desktop WebGPU (macOS, Apple M4, headless Chrome 158); forma and `glb_smooth.py` also on Windows 11 x64, command line only; no phone
-- **Status:** checked on an Apple M4 (macOS, Node 26.13.1, Python 3.9), 2026-12-04, with forma 0.4.2 from the fork `zhudaandzhuer/forma-zhuda`, branch `zhuda-shot` (`7c6ba0a`). Two models passed forma's strict check: a floating observatory island of 181,494 triangles and a gazebo prop of 11,160. After `zhuda/glb_smooth.py`, both read `supported` with no diagnostics in the SDK's `inspectGltfAsset`, and `zhuda-laya-lod` made their levels. The engine drew both alone, before and after `glb_smooth.py`, on WebGL and WebGPU at DPR 1, 2 and 3, with no errors. The same day forma built on Windows 11 (i7-12700); there the gazebo passed and the island failed the strict check.
+- **Status:** checked on an Apple M4 (macOS, Node 26.13.1, Python 3.9), 2026-12-04, with forma 0.4.2 from the fork `zhudaandzhuer/forma-zhuda`, branch `zhuda-shot` (`7c6ba0a`). Two models passed forma's strict check: a floating observatory island of 181,494 triangles and a gazebo prop of 11,160. After `zhuda/glb_smooth.py`, both read `supported` with no diagnostics in the SDK's `inspectGltfAsset`, and `zhuda-laya-lod` made their levels. The engine drew both alone, before and after `glb_smooth.py`, on WebGL and WebGPU at DPR 1, 2 and 3, with no errors. The same day forma built on Windows 11 (i7-12700); there the gazebo passed and the island failed the strict check. The draw check was run again on 2.1.0 (`fabc6e5`): all 312 counts, colours and saturations and all 90 pictures were the same as on 1.18.0.
 - **Reference consumer:** `work/forma-island` in the `zhuda-claude-workstation` folder on that Mac (outside this repository): generator `calc/gen_v2.py`, notes in its `README.md`; the forma fork `zhudaandzhuer/forma-zhuda` (private), branch `zhuda-shot`.
-- **Engine version:** 1.18.0 (`1c6b70e`; the engine code is that of `def94aa`)
+- **Engine version:** 2.1.0 (`fabc6e5`): the draw check gave the same counts and the same 90 pictures, byte for byte, as on 1.18.0 (`def94aa`), where the route was first checked
 
 ## When to take this route
 
@@ -219,7 +219,7 @@ Measured on 2026-12-04 (Apple M4):
 - The gazebo passed with 11,158 triangles, and `glb_smooth.py` under Python 3.13 gave 12,287 vertices in 5 primitives. `inspectGltfAsset` read that GLB as `supported` with no diagnostics.
 - The island failed (Pitfalls).
 
-**Drawn alone in the engine** (2026-12-04, Apple M4, headless Chrome 158, the browser SDK of 1.18.0):
+**Drawn alone in the engine** (2026-12-04, Apple M4, headless Chrome 158, the browser SDK of 1.18.0; run again on 2.1.0 with `ZHUDA_ENGINE` set to a 2.1.0 checkout and `OUT=out-2.1.0`, which gave the same numbers and pictures, byte for byte, and no errors):
 
 - Command, from anywhere: `node scratch/route/engine-draw/run.mjs` in the reference consumer, after `npm run build` here. Evidence: `engine-draw/out/evidence/results.json` and the pictures beside it.
 - Six runs: WebGL (ANGLE Metal) and WebGPU (adapter apple / metal-3, not a fallback), each at DPR 1, 2 and 3. Canvases were 640×480, 1280×960 and 1920×1440.
