@@ -80,7 +80,9 @@ could not change the default either (its proxy refuses repository-settings write
   the top of this repository's `HANDOFF.md`.
 
 The checkout of the review branch on the Mac (`ZhudaGameCenter/audits/VerifyZhuda/`) was not
-touched and still holds the files that are on no branch (listed above). 九野印契 and 看風景 are
+touched and still held the files that are on no branch (listed above) until 2026-12-04, when the
+owner had both checkouts (and `audits/VerifyZhuda-unified/`) moved to the Trash: the private
+repository is no longer used, and those files went with it. 九野印契 and 看風景 are
 now reachable on GitHub only through the first tag, and still have not been through
 `game-to-prefabs`. Whether the repository should keep 4 GB of archive at all, or the archive
 should live elsewhere, is for the owner.

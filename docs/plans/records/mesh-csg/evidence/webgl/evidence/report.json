@@ -1,0 +1,82 @@
+{
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "ready": true,
+  "errors": [],
+  "picture": {},
+  "renderer": "webgl",
+  "r": {
+    "wall": {
+      "report": {
+        "operation": "subtract",
+        "trianglesIn": [
+          12,
+          12
+        ],
+        "trianglesOut": 90,
+        "openEdges": 0,
+        "nonManifoldEdges": 0,
+        "milliseconds": 2.399999976158142
+      },
+      "groups": [
+        {
+          "source": "a",
+          "start": 0,
+          "count": 192
+        },
+        {
+          "source": "b",
+          "start": 192,
+          "count": 78
+        }
+      ],
+      "door": [
+        255,
+        0,
+        255
+      ],
+      "solid": [
+        181,
+        172.6,
+        165
+      ],
+      "above": [
+        181.9,
+        174.3,
+        165.9
+      ]
+    },
+    "box": {
+      "report": {
+        "operation": "subtract",
+        "trianglesIn": [
+          12,
+          720
+        ],
+        "trianglesOut": 462,
+        "openEdges": 0,
+        "nonManifoldEdges": 0,
+        "milliseconds": 12.5
+      },
+      "groups": [
+        {
+          "source": "a",
+          "start": 0,
+          "count": 1116
+        },
+        {
+          "source": "b",
+          "start": 1116,
+          "count": 270
+        }
+      ],
+      "covered": 19380
+    }
+  },
+  "backend": {
+    "selected": "webgl",
+    "adapter": null
+  },
+  "rendererErrors": [],
+  "consoleErrors": [],
+  "gpuWarnings": []
+}

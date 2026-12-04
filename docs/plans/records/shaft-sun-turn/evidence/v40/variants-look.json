@@ -1,0 +1,11 @@
+[
+ ["base", null],
+ ["level 0", null, "window.__RIVER_TOWN__.gpuCost(0, 40)"],
+ ["level 1", null, "window.__RIVER_TOWN__.gpuCost(1, 40)"],
+ ["no clouds", "__RIVER_TOWN__.lookPatch({clouds: undefined})"],
+ ["no auto exposure", "__RIVER_TOWN__.lookPatch({autoExposure: undefined})"],
+ ["no motion blur", "__RIVER_TOWN__.lookPatch({motionBlur: undefined})"],
+ ["no light fog (and shafts)", "__RIVER_TOWN__.lookPatch({lightFog: false})"],
+ ["none of those four", "__RIVER_TOWN__.lookPatch({clouds: undefined, autoExposure: undefined, motionBlur: undefined, lightFog: false})"],
+ ["base again", "__RIVER_TOWN__.lookPatch({})"]
+]

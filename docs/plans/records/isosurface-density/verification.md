@@ -12,8 +12,8 @@ Date: 2026-11-17
   compute). WebGPU: apple / metal-3, not a fallback.
 - Node and package manager: Node 26.12.0, npm 11.20.0.
 - Engine and consumer commits: on top of `9960539`; no consumer.
-- Evidence (outside the repository): `EV` =
-  `<workspace>/audits/isosurface-density-2026-11-17/`:
+- Evidence (in this repository since 2026-12-04): `EV` =
+  [`evidence/`](evidence/):
   `density-webgpu/`, `density-webgl/` (reports), the run logs, the
   `verify:gpu-depth` logs after the compute fix, `unit.log`, `verify.log`.
 

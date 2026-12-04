@@ -9,9 +9,10 @@ Date: 2026-11-17
 - macOS 27.0.1, Apple M4; Node 26.12.0, npm 11.20.0; Google Chrome 157
   headless through the repository's `chromeFixture` (WebGL: ANGLE Metal;
   WebGPU: apple / metal-3).
-- Evidence (outside the repository): `EV` =
-  `<workspace>/audits/mesh-csg-2026-11-17/`:
-  `webgl/`, `webgpu/` (pictures, reports, logs), `repeated-cuts.txt`.
+- Evidence (in this repository since 2026-12-04): `EV` =
+  [`evidence/`](evidence/):
+  `webgl/`, `webgpu/` (pictures, reports, logs), `repeated-cuts.txt`. The built test pages
+  (`webgl/web/`, `webgpu/web/`, 12 MB of bundle each) were not kept: `npm run verify:csg` builds them again.
 
 ## Checks
 

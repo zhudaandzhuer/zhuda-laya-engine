@@ -1,0 +1,112 @@
+{
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "yard": {
+    "ready": true,
+    "errors": [],
+    "placed": 7,
+    "batches": [
+      {
+        "material": "concrete",
+        "meshes": 1
+      },
+      {
+        "material": "galvanized-steel",
+        "meshes": 1
+      },
+      {
+        "material": "painted-steel",
+        "meshes": 1
+      },
+      {
+        "material": "wood-planks",
+        "meshes": 1
+      }
+    ],
+    "meshes": 5,
+    "bakeMs": {
+      "concrete": 195,
+      "galvanized-steel": 151,
+      "painted-steel": 208,
+      "wood-planks": 81,
+      "asphalt": 144
+    },
+    "mipmap": {
+      "mipmap": true,
+      "mipmapCount": 10,
+      "width": 512
+    },
+    "drawCalls": null
+  },
+  "relief-u": {
+    "ready": true,
+    "errors": [],
+    "lightEuler": [
+      0,
+      -70,
+      0
+    ],
+    "bakeMs": {
+      "relief-u": 18
+    },
+    "mipmap": {
+      "mipmap": true,
+      "mipmapCount": 10,
+      "width": 512
+    },
+    "drawCalls": null
+  },
+  "relief-v": {
+    "ready": true,
+    "errors": [],
+    "lightEuler": [
+      -70,
+      0,
+      0
+    ],
+    "bakeMs": {
+      "relief-v": 16
+    },
+    "mipmap": {
+      "mipmap": true,
+      "mipmapCount": 10,
+      "width": 512
+    },
+    "drawCalls": null
+  },
+  "flat": {
+    "ready": true,
+    "errors": [],
+    "lightEuler": [
+      0,
+      -70,
+      0
+    ],
+    "bakeMs": {
+      "relief-u": 16
+    },
+    "mipmap": {
+      "mipmap": true,
+      "mipmapCount": 10,
+      "width": 512
+    },
+    "drawCalls": null
+  },
+  "consoleErrors": [],
+  "shading": {
+    "relief-u": {
+      "correlation": 0.986,
+      "normalMappedSpread": 140.6,
+      "geometrySpread": 175.2
+    },
+    "relief-v": {
+      "correlation": 0.998,
+      "normalMappedSpread": 139.5,
+      "geometrySpread": 176.6
+    },
+    "flat": {
+      "correlation": 0.573,
+      "normalMappedSpread": 1,
+      "geometrySpread": 175.2
+    }
+  }
+}

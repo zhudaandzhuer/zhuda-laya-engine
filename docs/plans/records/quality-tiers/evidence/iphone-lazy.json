@@ -1,0 +1,197 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    390,
+    699
+  ],
+  "backing": [
+    780,
+    1478
+  ],
+  "devicePixelRatio": 3,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "meshes": 553,
+  "lazyCanvasBind": true,
+  "town": "instanced, 83 groups",
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 25.02,
+      "msIssued": 5.03,
+      "fps": 44.3,
+      "tier": "high",
+      "p95GapMs": 27,
+      "draws": 295,
+      "targets": 22,
+      "allFps": [
+        44.3,
+        42.6
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 11.05,
+      "msIssued": 4.55,
+      "fps": 45.2,
+      "tier": "high",
+      "p95GapMs": 28,
+      "draws": 296,
+      "targets": 23,
+      "allFps": [
+        45.2,
+        43.9
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 18.85,
+      "msIssued": 5.63,
+      "fps": 41.8,
+      "tier": "extreme",
+      "p95GapMs": 27,
+      "draws": 330,
+      "targets": 29,
+      "allFps": [
+        41.1,
+        41.8
+      ],
+      "band": "10-45 (extreme)"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 17.75,
+      "msIssued": 5.8,
+      "fps": 42.3,
+      "tier": "extreme",
+      "p95GapMs": 28,
+      "draws": 332,
+      "targets": 31,
+      "allFps": [
+        42.3,
+        41.8
+      ],
+      "band": "10-45 (extreme)"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 8.13,
+      "msIssued": 3.15,
+      "fps": 56,
+      "tier": "high",
+      "p95GapMs": 21,
+      "draws": 108,
+      "targets": 3,
+      "allFps": [
+        55.7,
+        56
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 9.18,
+      "msIssued": 4.85,
+      "fps": 46.7,
+      "tier": "high",
+      "p95GapMs": 28,
+      "draws": 328,
+      "targets": 22,
+      "allFps": [
+        46.7,
+        45
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 8.93,
+      "msIssued": 7.22,
+      "fps": 48.5,
+      "tier": "high",
+      "p95GapMs": 27,
+      "draws": 329,
+      "targets": 23,
+      "allFps": [
+        45.5,
+        48.5
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 12.18,
+      "msIssued": 5.75,
+      "fps": 40.2,
+      "tier": "extreme",
+      "p95GapMs": 29,
+      "draws": 343,
+      "targets": 29,
+      "allFps": [
+        40,
+        40.2
+      ],
+      "band": "10-45 (extreme)"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 12.28,
+      "msIssued": 5.72,
+      "fps": 40.7,
+      "tier": "extreme",
+      "p95GapMs": 30,
+      "draws": 344,
+      "targets": 31,
+      "allFps": [
+        40.7,
+        40.4
+      ],
+      "band": "10-45 (extreme)"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 5,
+      "msIssued": 2.73,
+      "fps": 60,
+      "tier": "low",
+      "p95GapMs": 20,
+      "draws": 107,
+      "targets": 3,
+      "allFps": [
+        59,
+        60
+      ],
+      "band": "60+ (low)"
+    }
+  ],
+  "errors": [],
+  "where": "opened by hand over the network"
+}

@@ -1,0 +1,231 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    390,
+    699
+  ],
+  "backing": [
+    780,
+    1478
+  ],
+  "devicePixelRatio": 3,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "meshes": 553,
+  "lazyCanvasBind": false,
+  "town": "instanced, 83 groups",
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 11.43,
+      "msIssued": 4.05,
+      "fps": 43.1,
+      "tier": "extreme",
+      "p95GapMs": 28,
+      "draws": 225,
+      "targets": 46,
+      "allFps": [
+        42.4,
+        43.1
+      ],
+      "band": "10-45 (extreme)"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 7.38,
+      "msIssued": 3.77,
+      "fps": 50.5,
+      "tier": "high",
+      "p95GapMs": 27,
+      "draws": 226,
+      "targets": 48,
+      "allFps": [
+        50.5,
+        47
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 5.6,
+      "msIssued": 3.65,
+      "fps": 53.7,
+      "tier": "high",
+      "p95GapMs": 29,
+      "draws": 224,
+      "targets": 44,
+      "allFps": [
+        53.7,
+        53.3
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 11.4,
+      "msIssued": 4.85,
+      "fps": 42.9,
+      "tier": "extreme",
+      "p95GapMs": 29,
+      "draws": 260,
+      "targets": 59,
+      "allFps": [
+        42.3,
+        42.9
+      ],
+      "band": "10-45 (extreme)"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 7.7,
+      "msIssued": 4.8,
+      "fps": 49.1,
+      "tier": "high",
+      "p95GapMs": 27,
+      "draws": 258,
+      "targets": 55,
+      "allFps": [
+        49.1,
+        47.3
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 10,
+      "msIssued": 3.15,
+      "fps": 55.7,
+      "tier": "high",
+      "p95GapMs": 21,
+      "draws": 108,
+      "targets": 8,
+      "allFps": [
+        55.7,
+        55.6
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 8.45,
+      "msIssued": 4.03,
+      "fps": 49,
+      "tier": "high",
+      "p95GapMs": 26,
+      "draws": 238,
+      "targets": 46,
+      "allFps": [
+        47.4,
+        49
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 5.95,
+      "msIssued": 4.4,
+      "fps": 53.7,
+      "tier": "high",
+      "p95GapMs": 30,
+      "draws": 239,
+      "targets": 48,
+      "allFps": [
+        53.7,
+        53.4
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 5.2,
+      "msIssued": 5.1,
+      "fps": 55,
+      "tier": "high",
+      "p95GapMs": 21,
+      "draws": 237,
+      "targets": 44,
+      "allFps": [
+        55,
+        54.7
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 11.15,
+      "msIssued": 5.08,
+      "fps": 44.7,
+      "tier": "high",
+      "p95GapMs": 29,
+      "draws": 253,
+      "targets": 59,
+      "allFps": [
+        42.1,
+        44.7
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 6.92,
+      "msIssued": 5.25,
+      "fps": 52.9,
+      "tier": "high",
+      "p95GapMs": 30,
+      "draws": 251,
+      "targets": 55,
+      "allFps": [
+        52.9,
+        52.6
+      ],
+      "band": "45-60 (high)"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 8.93,
+      "msIssued": 3,
+      "fps": 60,
+      "tier": "low",
+      "p95GapMs": 19,
+      "draws": 107,
+      "targets": 8,
+      "allFps": [
+        60,
+        60
+      ],
+      "band": "60+ (low)"
+    }
+  ],
+  "errors": [],
+  "where": "opened by hand over the network"
+}

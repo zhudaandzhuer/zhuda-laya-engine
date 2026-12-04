@@ -1,0 +1,108 @@
+{
+  "backend": "webgl",
+  "canvas": "webgl2",
+  "keptDrew": 0,
+  "kept": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      9,
+      7.4,
+      4.8
+    ],
+    "above": [
+      94.6,
+      81.6,
+      54.7
+    ],
+    "beyond": [
+      60.2,
+      51.8,
+      34
+    ]
+  },
+  "freshDrew": 1,
+  "fresh": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      8.8,
+      7.2,
+      4.7
+    ],
+    "above": [
+      94.6,
+      81.7,
+      54.7
+    ],
+    "beyond": [
+      60.2,
+      51.8,
+      34
+    ]
+  },
+  "keptAgainstFresh": {
+    "meanAbsDiff": 0.045,
+    "changed": 0
+  },
+  "freshAgainstFresh": {
+    "meanAbsDiff": 0.045,
+    "changed": 0
+  },
+  "sweepPictures": 6,
+  "afterSweep": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      25.8,
+      21.8,
+      14.2
+    ],
+    "above": [
+      102.4,
+      87.6,
+      59.3
+    ],
+    "beyond": [
+      68.6,
+      58.7,
+      39.6
+    ]
+  },
+  "highDrew": 1,
+  "high": {
+    "under": [
+      14.2,
+      11.6,
+      7.7
+    ],
+    "mid": [
+      107.5,
+      92.9,
+      63.1
+    ],
+    "above": [
+      118.9,
+      103.4,
+      70
+    ],
+    "beyond": [
+      81.4,
+      69.7,
+      47
+    ]
+  },
+  "setLook": [
+    "updated"
+  ],
+  "errors": []
+}

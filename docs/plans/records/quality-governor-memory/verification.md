@@ -14,9 +14,10 @@ Date: 2026-11-17
 - Node and package manager: Node 26.12.0, npm 11.20.0.
 - Engine and consumer commits: on top of `486d60f`; no consumer.
 - DPR, viewport and network mode: DPR 1, 480 by 270, loopback.
-- Evidence (outside the repository): `EV` =
-  `<workspace>/audits/quality-governor-memory-2026-11-17/`:
-  `webgl/` and `webgpu/` (report and a picture of each rung), the two run
+- Evidence (in this repository since 2026-12-04): `EV` =
+  [`evidence/`](evidence/):
+  `webgl/` and `webgpu/` (report and a picture of each rung; the built test pages
+  `web/` were not kept), the two run
   logs, the `npm run verify` log.
 
 ## Checks

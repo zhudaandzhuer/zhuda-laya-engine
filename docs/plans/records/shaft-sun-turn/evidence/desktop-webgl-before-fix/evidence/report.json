@@ -1,0 +1,108 @@
+{
+  "backend": "webgl",
+  "canvas": "webgl2",
+  "keptDrew": 1,
+  "kept": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      9.6,
+      7.9,
+      5.1
+    ],
+    "above": [
+      95,
+      82,
+      54.8
+    ],
+    "beyond": [
+      60.9,
+      52.3,
+      34.4
+    ]
+  },
+  "freshDrew": 1,
+  "fresh": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      9.4,
+      7.7,
+      5
+    ],
+    "above": [
+      94.9,
+      81.8,
+      54.8
+    ],
+    "beyond": [
+      60.9,
+      52.3,
+      34.4
+    ]
+  },
+  "keptAgainstFresh": {
+    "meanAbsDiff": 0.047,
+    "changed": 0
+  },
+  "freshAgainstFresh": {
+    "meanAbsDiff": 0.046,
+    "changed": 0
+  },
+  "sweepPictures": 60,
+  "afterSweep": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      27.1,
+      23,
+      15.1
+    ],
+    "above": [
+      102.8,
+      87.9,
+      59.7
+    ],
+    "beyond": [
+      68.8,
+      59.1,
+      39.8
+    ]
+  },
+  "highDrew": 1,
+  "high": {
+    "under": [
+      14.2,
+      11.6,
+      7.7
+    ],
+    "mid": [
+      107.5,
+      92.9,
+      63.1
+    ],
+    "above": [
+      118.9,
+      103.4,
+      70
+    ],
+    "beyond": [
+      81.4,
+      69.7,
+      47
+    ]
+  },
+  "setLook": [
+    "updated"
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: 0.3 degrees on, the picture is kept\n\n1 !== 0\n\n    at file://<workspace>/engines/zhuda-laya-engine/scripts/verify-shaft-turn.mjs:98:10"
+}

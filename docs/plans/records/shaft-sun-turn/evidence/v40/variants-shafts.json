@@ -1,0 +1,9 @@
+[
+ ["base", null],
+ ["fog, no shafts", "__RIVER_TOWN__.lookPatch({lightFog: {density: 0.006, falloffMeters: 12, baseY: 0, color: [0.05, 0.065, 0.07], scatter: 0, shafts: false}})"],
+ ["shafts 32 steps (16 at level 2), half size", "__RIVER_TOWN__.lookPatch({lightFog: {density: 0.006, falloffMeters: 12, baseY: 0, color: [0.05, 0.065, 0.07], scatter: 0, shafts: {strength: 0.8, anisotropy: 0.65, distance: 60, steps: 32, scale: 0.5}}})"],
+ ["shafts 16 steps (8 at level 2), half size", "__RIVER_TOWN__.lookPatch({lightFog: {density: 0.006, falloffMeters: 12, baseY: 0, color: [0.05, 0.065, 0.07], scatter: 0, shafts: {strength: 0.8, anisotropy: 0.65, distance: 60, steps: 16, scale: 0.5}}})"],
+ ["shafts 32 steps, quarter size", "__RIVER_TOWN__.lookPatch({lightFog: {density: 0.006, falloffMeters: 12, baseY: 0, color: [0.05, 0.065, 0.07], scatter: 0, shafts: {strength: 0.8, anisotropy: 0.65, distance: 60, steps: 32, scale: 0.25}}})"],
+ ["shafts 32 steps half size, shadows 1 cascade", "__RIVER_TOWN__.lookPatch({shadows: {distance: 40, resolution: 2048, cascades: 1, softness: 'soft', strength: 1}, lightFog: {density: 0.006, falloffMeters: 12, baseY: 0, color: [0.05, 0.065, 0.07], scatter: 0, shafts: {strength: 0.8, anisotropy: 0.65, distance: 60, steps: 32, scale: 0.5}}})"],
+ ["base again", "__RIVER_TOWN__.lookPatch({})"]
+]

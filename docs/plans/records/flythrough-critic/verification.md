@@ -16,8 +16,8 @@ Date: 2026-11-17
 - Engine and consumer commits: on top of `33f11be`; no consumer.
 - DPR, viewport and network mode: frames of 960 by 540 (yard) and 480 by 270
   (over-budget); loopback; load average about 1.8.
-- Evidence (outside the repository): `EV` =
-  `<workspace>/audits/flythrough-critic-2026-11-17/`:
+- Evidence (in this repository since 2026-12-04): `EV` =
+  [`evidence/`](evidence/):
   `yard-webgl/`, `yard-webgpu/`, `over-budget-webgl/`, `over-budget-webgpu/`
   (report, poses, recording, brief, log each), `critic-webgl/` (what the
   critic was given, its report, the gate's output), `verify.log`.

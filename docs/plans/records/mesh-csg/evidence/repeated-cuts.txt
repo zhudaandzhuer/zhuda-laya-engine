@@ -1,0 +1,12 @@
+window 1: 12 -> 88 triangles, 3.0 ms, open 0, non-manifold 0
+window 2: 88 -> 232 triangles, 3.7 ms, open 0, non-manifold 0
+window 3: 232 -> 388 triangles, 5.1 ms, open 0, non-manifold 0
+window 4: 388 -> 564 triangles, 6.1 ms, open 0, non-manifold 0
+window 5: 564 -> 664 triangles, 12.6 ms, open 0, non-manifold 0
+apart bite 1: 12 -> 1204 triangles, 18.3 ms, open 0, non-manifold 0
+apart bite 2: 1204 -> 2946 triangles, 46.3 ms, open 0, non-manifold 0
+apart bite 3: 2946 -> 4463 triangles, 77.9 ms, open 3, non-manifold 0
+apart bite 4: refused: CSG: a cannot be cut: 3 open edges: the mesh has a hole, so its inside is not known
+overlapping bite 1: 12 -> 1384 triangles, 18.5 ms, open 0, non-manifold 0
+overlapping bite 2: 1384 -> 3918 triangles, 54.7 ms, open 6, non-manifold 0
+overlapping bite 3: refused: CSG: a cannot be cut: 6 open edges: the mesh has a hole, so its inside is not known

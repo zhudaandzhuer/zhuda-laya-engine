@@ -1,0 +1,169 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    390,
+    699
+  ],
+  "backing": [
+    780,
+    1478
+  ],
+  "devicePixelRatio": 3,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "meshes": 553,
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 13.5,
+      "fps": 19.5,
+      "p95GapMs": 60,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.85,
+      "view": "street",
+      "msBackToBack": 15.65,
+      "fps": 32.2,
+      "p95GapMs": 38,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 11.03,
+      "fps": 30.5,
+      "p95GapMs": 40,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 12.78,
+      "fps": 40.9,
+      "p95GapMs": 31,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 13.78,
+      "fps": 21.5,
+      "p95GapMs": 55,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 14.4,
+      "fps": 35.7,
+      "p95GapMs": 35,
+      "band": "10-45"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 13.95,
+      "fps": 25,
+      "p95GapMs": 48,
+      "band": "10-45"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 11.28,
+      "fps": 52.9,
+      "p95GapMs": 23,
+      "band": "45-60"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 13.9,
+      "fps": 33.4,
+      "p95GapMs": 35,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.85,
+      "view": "wide",
+      "msBackToBack": 16.43,
+      "fps": 30.1,
+      "p95GapMs": 41,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 15.88,
+      "fps": 34.9,
+      "p95GapMs": 35,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 16.13,
+      "fps": 37.7,
+      "p95GapMs": 32,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 19.77,
+      "fps": 27,
+      "p95GapMs": 45,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 17.95,
+      "fps": 32.4,
+      "p95GapMs": 38,
+      "band": "10-45"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 19.4,
+      "fps": 28.7,
+      "p95GapMs": 43,
+      "band": "10-45"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 8.93,
+      "fps": 60.1,
+      "p95GapMs": 19,
+      "band": "60+"
+    }
+  ],
+  "errors": [],
+  "where": "opened by hand over the network"
+}

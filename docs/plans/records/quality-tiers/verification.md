@@ -13,8 +13,8 @@ Date: 2026-11-20
   capped at 2).
 - iPhone 14: iOS 27.2.1, Safari, WebGL over plain HTTP on the local network;
   780 by 1478 backing pixels (390 by 699 CSS, ratio 3, capped at 2).
-- Engine `01b8e8a`. Reports (outside this repository):
-  `ZhudaGameCenter/audits/quality-tiers-2026-11-20/`.
+- Engine `01b8e8a`. Reports (in this repository since 2026-12-04):
+  [`evidence/`](evidence/).
 
 ## Checks
 

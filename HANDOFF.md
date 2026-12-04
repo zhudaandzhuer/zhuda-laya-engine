@@ -1,8 +1,33 @@
 # Handoff: engine state and open work
 
-Last updated: 2026-11-27 (the 2.1.0 section; 2026-11-26: the 2.0.1 section, the section on the prefab library moving out, the section on other sessions' work, the audit-hardening section, the stage-on-a-page section, the watch-scripts-only section, the ui-test-probe section, the 2.0.0 section, with what came after it the same day, and the unification section; the rest is as of 2026-11-23). Read "State now", "Current priorities" and "Open
+Last updated: 2026-12-04 (the section on the private review repository leaving the Mac; 2026-11-27: the 2.1.0 section; 2026-11-26: the 2.0.1 section, the section on the prefab library moving out, the section on other sessions' work, the audit-hardening section, the stage-on-a-page section, the watch-scripts-only section, the ui-test-probe section, the 2.0.0 section, with what came after it the same day, and the unification section; the rest is as of 2026-11-23). Read "State now", "Current priorities" and "Open
 work" first; "History" keeps what each round did, newest first, with its
 records. Check every ref again with `git log` before starting.
+
+## The private review repository left the Mac (2026-12-04)
+
+The owner's word: the private `VerifyZhuda` repository (its `unified` branch included) is no
+longer used; from now on work goes to the repositories under `zhudaandzhuer` on GitHub (this one,
+`zhuda-engine-prefabs`, `zhuda-engine-assets`, `zhuda-spine2D` ...). Asked to delete everything of
+it on the Mac, and to bring into this repository what this repository still needed from it.
+
+- **Brought in:** the fourteen evidence folders the verification records pointed to as
+  `<workspace>/audits/<name>/` now sit beside their records as `docs/plans/records/<record>/evidence/`
+  (104 MB; `.DS_Store` and the two built test pages of `mesh-csg` and `quality-governor-memory`
+  left out, 12 MB of bundle each, which their `verify:*` scripts build again). Local paths in the
+  logs and reports became `<workspace>`, `<home>` and `<tmp>`. The records, `docs/routes/underwater.md`
+  and this file link to them. `.gitattributes` marks them `export-ignore`, so the tarball a game's
+  `npm install` fetches from GitHub does not carry them (the npm package already left all records
+  out).
+- **Moved to the Trash on the Mac:** `ZhudaGameCenter/audits/VerifyZhuda/` (the review branch's
+  checkout, with the 170 MB on no branch that
+  [left-behind](docs/plans/records/repo-unification/left-behind.md) lists),
+  `ZhudaGameCenter/audits/VerifyZhuda-unified/`, a sparse clone in `~/Tools`, and the evidence
+  folders once copied here.
+- **Not brought in, on the owner's word:** the twenty commits `unified` has after `v2.1.0` (the
+  male lead's clips and checks, `retarget.mjs` and the motion-model tools with the route
+  `text-to-motion-retarget`, a stricter character-kit check) and an uncommitted route
+  `image-to-rigged-character`. They are on the private repository on GitHub only.
 
 ## 2.1.0 (2026-11-27)
 
@@ -432,8 +457,8 @@ can do each:
    note described above.
 
 Whatever is decided: do not delete the two `archive/…` tags, and do not touch
-the checkout `ZhudaGameCenter/audits/VerifyZhuda/` on the Mac, which holds about
-170 MB that are on no branch
+the checkout `ZhudaGameCenter/audits/VerifyZhuda/` on the Mac, which held about
+170 MB that are on no branch (moved to the Trash on 2026-12-04, see the top section)
 ([left-behind](docs/plans/records/repo-unification/left-behind.md)).
 
 **As it stood on 2026-11-26** (checked from the cloud session): default branch
@@ -850,7 +875,7 @@ Record: [task](docs/plans/records/review-requests/task.md),
 `films/pelagic-grove` (its `ENGINE-TASK-underwater-seam.md`): a backdrop
 sphere behind the water in `Underwater.ts`, and the view counting all the
 water to the surface. Ten stills `engine-fix-*.png` went to the consumer's
-`evidence/` (five kept in `audits/underwater-seam-2026-11-21/consumer/`).
+`evidence/` (five kept in the record's `evidence/consumer/`).
 Record: [task](docs/plans/records/underwater-seam/task.md),
 [verification](docs/plans/records/underwater-seam/verification.md).
 
@@ -873,7 +898,7 @@ advice for many draws, render targets counted; `94eb400`
 `ZhudaFilmicPipeline` keeps no idle occlusion effect (V40 level 1 at 0.7: 57
 to 60; iPhone 44..47 to 51..54). On the V40 a smaller render scale brings a
 level into a band; on the iPhone the number of draws decides (instanced
-houses: 31..35 to 45..49). Reports: `ZhudaGameCenter/audits/quality-tiers-2026-11-20/`.
+houses: 31..35 to 45..49). Reports: the record's `evidence/`.
 Record: [task](docs/plans/records/quality-tiers/task.md),
 [verification](docs/plans/records/quality-tiers/verification.md).
 

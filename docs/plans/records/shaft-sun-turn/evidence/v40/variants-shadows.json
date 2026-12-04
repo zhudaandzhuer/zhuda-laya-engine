@@ -1,0 +1,10 @@
+[
+ ["base (4 cascades, 4096, every frame)", null],
+ ["4 cascades 2048", "__RIVER_TOWN__.lookPatch({shadows: {distance: 60, resolution: 2048, cascades: 4, softness: 'soft', strength: 1}})"],
+ ["2 cascades 2048", "__RIVER_TOWN__.lookPatch({shadows: {distance: 60, resolution: 2048, cascades: 2, softness: 'soft', strength: 1}})"],
+ ["1 cascade 2048", "__RIVER_TOWN__.lookPatch({shadows: {distance: 40, resolution: 2048, cascades: 1, softness: 'soft', strength: 1}})"],
+ ["4 cascades 4096 every 3rd frame", "__RIVER_TOWN__.lookPatch({shadows: {distance: 60, resolution: 4096, cascades: 4, softness: 'soft', strength: 1, update: 'interval', interval: 3}})"],
+ ["2 cascades 2048 every 3rd frame", "__RIVER_TOWN__.lookPatch({shadows: {distance: 60, resolution: 2048, cascades: 2, softness: 'soft', strength: 1, update: 'interval', interval: 3}})"],
+ ["no shadow casters", "(__RIVER_TOWN__.lookPatch({}), __RIVER_TOWN__.casts('.', false))"],
+ ["base again", "(__RIVER_TOWN__.casts('.', true), __RIVER_TOWN__.lookPatch({}))"]
+]

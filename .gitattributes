@@ -2,3 +2,6 @@
 * text=auto eol=lf
 # Upstream artifacts are byte-pinned; never normalize their contents.
 vendor/laya-3.4.2/libs/** -text
+# Verification evidence (pictures, logs, reports) stays in the repository but out of the
+# tarballs GitHub serves, which is what npm installs a git dependency from.
+docs/plans/records/*/evidence/** export-ignore

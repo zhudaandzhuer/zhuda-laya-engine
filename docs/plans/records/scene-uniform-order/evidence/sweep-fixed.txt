@@ -1,0 +1,21 @@
+PASS verify-film-scene 10s
+PASS verify-film-look 10s
+PASS verify-film-model 9s
+PASS verify-film-reflector 9s
+PASS verify-film-fog 11s
+PASS verify-film-animation 10s
+PASS verify-film-environment 8s
+PASS verify-film-water 7s
+PASS verify-film-remount 6s
+PASS verify-quality-route 8s
+PASS verify-film-highlights 8s
+PASS verify-film-reflections 8s
+PASS verify-film-variation 8s
+PASS verify-film-point-shadow 10s
+PASS verify-film-shapes 8s
+PASS verify-film-colours 8s
+PASS verify-film-bounce 13s
+PASS verify-film-decals 11s
+PASS verify-film-clouds 10s
+PASS verify-film-finishes 6s
+PASS fixed: 20 of 20

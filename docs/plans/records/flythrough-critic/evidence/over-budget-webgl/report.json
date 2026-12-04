@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "file": "<workspace>/engines/zhuda-laya-engine/.claude/worktrees/angry-varahamihira-a9083c/tests/fixtures/flythrough/over-budget.json",
+  "renderer": "webgl",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "size": [
+    480,
+    270
+  ],
+  "fps": 30,
+  "gpuTiming": {
+    "available": true,
+    "source": "optional disjoint timer query"
+  },
+  "summary": {
+    "frames": 30,
+    "cpu": {
+      "averageMs": 0.3100000023841858,
+      "p99Ms": 0.5,
+      "maxMs": 0.5,
+      "maxAt": {
+        "index": 3,
+        "time": 0.1
+      }
+    },
+    "gpu": {
+      "available": true,
+      "timed": 30,
+      "averageMs": 2.3822855333333335,
+      "p99Ms": 4.756291,
+      "maxMs": 4.756291,
+      "maxAt": {
+        "index": 29,
+        "time": 0.9666666666666667
+      }
+    },
+    "over": [
+      {
+        "limit": "cpuMaxMs",
+        "limitMs": 0.01,
+        "valueMs": 0.5,
+        "frames": [
+          {
+            "index": 3,
+            "time": 0.1,
+            "ms": 0.5
+          },
+          {
+            "index": 23,
+            "time": 0.7666666666666667,
+            "ms": 0.40000009536743164
+          },
+          {
+            "index": 29,
+            "time": 0.9666666666666667,
+            "ms": 0.40000009536743164
+          },
+          {
+            "index": 2,
+            "time": 0.06666666666666667,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 4,
+            "time": 0.13333333333333333,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 5,
+            "time": 0.16666666666666666,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 6,
+            "time": 0.2,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 15,
+            "time": 0.5,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 21,
+            "time": 0.7,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 28,
+            "time": 0.9333333333333333,
+            "ms": 0.3999999761581421
+          },
+          {
+            "index": 1,
+            "time": 0.03333333333333333,
+            "ms": 0.30000007152557373
+          },
+          {
+            "index": 9,
+            "time": 0.3,
+            "ms": 0.30000007152557373
+          },
+          {
+            "index": 18,
+            "time": 0.6,
+            "ms": 0.30000007152557373
+          },
+          {
+            "index": 25,
+            "time": 0.8333333333333334,
+            "ms": 0.30000007152557373
+          },
+          {
+            "index": 27,
+            "time": 0.9,
+            "ms": 0.30000007152557373
+          },
+          {
+            "index": 0,
+            "time": 0,
+            "ms": 0.2999999523162842
+          },
+          {
+            "index": 7,
+            "time": 0.23333333333333334,
+            "ms": 0.2999999523162842
+          },
+          {
+            "index": 8,
+            "time": 0.26666666666666666,
+            "ms": 0.2999999523162842
+          },
+          {
+            "index": 10,
+            "time": 0.3333333333333333,
+            "ms": 0.2999999523162842
+          },
+          {
+            "index": 11,
+            "time": 0.36666666666666664,
+            "ms": 0.2999999523162842
+          }
+        ]
+      },
+      {
+        "limit": "gpuMaxMs",
+        "limitMs": 0.01,
+        "valueMs": 4.756291,
+        "frames": [
+          {
+            "index": 29,
+            "time": 0.9666666666666667,
+            "ms": 4.756291
+          },
+          {
+            "index": 16,
+            "time": 0.5333333333333333,
+            "ms": 4.587541
+          },
+          {
+            "index": 21,
+            "time": 0.7,
+            "ms": 2.658749
+          },
+          {
+            "index": 12,
+            "time": 0.4,
+            "ms": 2.618583
+          },
+          {
+            "index": 25,
+            "time": 0.8333333333333334,
+            "ms": 2.614291
+          },
+          {
+            "index": 13,
+            "time": 0.43333333333333335,
+            "ms": 2.579916
+          },
+          {
+            "index": 28,
+            "time": 0.9333333333333333,
+            "ms": 2.574624
+          },
+          {
+            "index": 18,
+            "time": 0.6,
+            "ms": 2.561999
+          },
+          {
+            "index": 24,
+            "time": 0.8,
+            "ms": 2.540249
+          },
+          {
+            "index": 23,
+            "time": 0.7666666666666667,
+            "ms": 2.522499
+          },
+          {
+            "index": 22,
+            "time": 0.7333333333333333,
+            "ms": 2.47775
+          },
+          {
+            "index": 19,
+            "time": 0.6333333333333333,
+            "ms": 2.428875
+          },
+          {
+            "index": 8,
+            "time": 0.26666666666666666,
+            "ms": 2.419791
+          },
+          {
+            "index": 9,
+            "time": 0.3,
+            "ms": 2.303833
+          },
+          {
+            "index": 6,
+            "time": 0.2,
+            "ms": 2.273333
+          },
+          {
+            "index": 5,
+            "time": 0.16666666666666666,
+            "ms": 2.261249
+          },
+          {
+            "index": 15,
+            "time": 0.5,
+            "ms": 2.256791
+          },
+          {
+            "index": 2,
+            "time": 0.06666666666666667,
+            "ms": 2.215708
+          },
+          {
+            "index": 27,
+            "time": 0.9,
+            "ms": 2.202624
+          },
+          {
+            "index": 20,
+            "time": 0.6666666666666666,
+            "ms": 2.193416
+          }
+        ]
+      }
+    ],
+    "unchecked": [],
+    "status": "fail"
+  },
+  "glErrors": [],
+  "poses": [
+    {
+      "time": 0,
+      "file": "pose-0-0.00s.png"
+    },
+    {
+      "time": 1,
+      "file": "pose-1-1.00s.png"
+    }
+  ],
+  "recording": null,
+  "frames": [
+    {
+      "index": 0,
+      "time": 0,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 1.61,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 1,
+      "time": 0.03333333333333333,
+      "cpuMs": 0.30000007152557373,
+      "gpuMs": 1.912208,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 2,
+      "time": 0.06666666666666667,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 2.215708,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 3,
+      "time": 0.1,
+      "cpuMs": 0.5,
+      "gpuMs": 2.122374,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 4,
+      "time": 0.13333333333333333,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 1.98375,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 5,
+      "time": 0.16666666666666666,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 2.261249,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 6,
+      "time": 0.2,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 2.273333,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 7,
+      "time": 0.23333333333333334,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 1.997291,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 8,
+      "time": 0.26666666666666666,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 2.419791,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 9,
+      "time": 0.3,
+      "cpuMs": 0.30000007152557373,
+      "gpuMs": 2.303833,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 10,
+      "time": 0.3333333333333333,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 1.97575,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 11,
+      "time": 0.36666666666666664,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 1.586583,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 12,
+      "time": 0.4,
+      "cpuMs": 0.20000004768371582,
+      "gpuMs": 2.618583,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 13,
+      "time": 0.43333333333333335,
+      "cpuMs": 0.20000004768371582,
+      "gpuMs": 2.579916,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 14,
+      "time": 0.4666666666666667,
+      "cpuMs": 0.19999992847442627,
+      "gpuMs": 1.876416,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 15,
+      "time": 0.5,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 2.256791,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 16,
+      "time": 0.5333333333333333,
+      "cpuMs": 0.20000004768371582,
+      "gpuMs": 4.587541,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 17,
+      "time": 0.5666666666666667,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 1.221208,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 18,
+      "time": 0.6,
+      "cpuMs": 0.30000007152557373,
+      "gpuMs": 2.561999,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 19,
+      "time": 0.6333333333333333,
+      "cpuMs": 0.20000004768371582,
+      "gpuMs": 2.428875,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 20,
+      "time": 0.6666666666666666,
+      "cpuMs": 0.09999990463256836,
+      "gpuMs": 2.193416,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 21,
+      "time": 0.7,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 2.658749,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 22,
+      "time": 0.7333333333333333,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 2.47775,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 23,
+      "time": 0.7666666666666667,
+      "cpuMs": 0.40000009536743164,
+      "gpuMs": 2.522499,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 24,
+      "time": 0.8,
+      "cpuMs": 0.2999999523162842,
+      "gpuMs": 2.540249,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 25,
+      "time": 0.8333333333333334,
+      "cpuMs": 0.30000007152557373,
+      "gpuMs": 2.614291,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 26,
+      "time": 0.8666666666666667,
+      "cpuMs": 0.20000004768371582,
+      "gpuMs": 2.134874,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 27,
+      "time": 0.9,
+      "cpuMs": 0.30000007152557373,
+      "gpuMs": 2.202624,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 28,
+      "time": 0.9333333333333333,
+      "cpuMs": 0.3999999761581421,
+      "gpuMs": 2.574624,
+      "drawCalls": 28,
+      "triangles": 6368
+    },
+    {
+      "index": 29,
+      "time": 0.9666666666666667,
+      "cpuMs": 0.40000009536743164,
+      "gpuMs": 4.756291,
+      "drawCalls": 28,
+      "triangles": 6368
+    }
+  ]
+}

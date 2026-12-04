@@ -1,0 +1,25 @@
+
+> zhuda-laya-engine@1.18.0 verify:film-webgpu
+> node scripts/verify-film-webgpu.mjs
+
+PASS verify-film-scene on WebGPU
+PASS verify-film-look on WebGPU
+PASS verify-film-model on WebGPU
+PASS verify-film-reflector on WebGPU
+PASS verify-film-fog on WebGPU
+PASS verify-film-animation on WebGPU
+PASS verify-film-environment on WebGPU
+PASS verify-film-water on WebGPU
+PASS verify-film-remount on WebGPU
+PASS verify-quality-route on WebGPU
+PASS verify-film-highlights on WebGPU
+PASS verify-film-reflections on WebGPU
+PASS verify-film-variation on WebGPU
+PASS verify-film-point-shadow on WebGPU
+PASS verify-film-shapes on WebGPU
+PASS verify-film-colours on WebGPU
+PASS verify-film-bounce on WebGPU
+PASS verify-film-decals on WebGPU
+PASS verify-film-clouds on WebGPU
+PASS verify-film-finishes on WebGPU
+PASS film on WebGPU: 20 verifications

@@ -8,8 +8,8 @@ Date: 2026-11-17
 
 - macOS 27.0.1, Apple M4; Node 26.12.0, npm 11.20.0. Pure data: no browser
   or GPU involved.
-- Evidence (outside the repository): `EV` =
-  `<workspace>/audits/distance-bricks-2026-11-17/`
+- Evidence (in this repository since 2026-12-04): `EV` =
+  [`evidence/`](evidence/)
   (`unit.log`, `verify.log`).
 
 ## Checks

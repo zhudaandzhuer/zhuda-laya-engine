@@ -1,0 +1,7 @@
+[
+ ["clock running (as played)", null],
+ ["clock running, again", null],
+ ["fog without shafts", "__RIVER_TOWN__.lookPatch({lightFog: {density: 0.006, falloffMeters: 12, baseY: 0, color: [0.05, 0.065, 0.07], scatter: 0, shafts: false}})"],
+ ["shafts back, clock running", "__RIVER_TOWN__.lookPatch({})"],
+ ["clock stopped", "__RIVER_TOWN__.setHour(8.5)"]
+]

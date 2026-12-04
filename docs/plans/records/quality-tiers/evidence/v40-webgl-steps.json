@@ -1,0 +1,169 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    411,
+    818
+  ],
+  "backing": [
+    823,
+    1749
+  ],
+  "devicePixelRatio": 2.625,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+  "meshes": 553,
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 25.39,
+      "fps": 38.7,
+      "p95GapMs": 44.3,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.85,
+      "view": "street",
+      "msBackToBack": 21.83,
+      "fps": 44.9,
+      "p95GapMs": 42.1,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 16.97,
+      "fps": 56.2,
+      "p95GapMs": 30.8,
+      "band": "45-60"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 12.1,
+      "fps": 59.8,
+      "p95GapMs": 18,
+      "band": "60+"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 22.31,
+      "fps": 44.6,
+      "p95GapMs": 42.8,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 15.38,
+      "fps": 59.7,
+      "p95GapMs": 17.7,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 20.14,
+      "fps": 48.6,
+      "p95GapMs": 41.2,
+      "band": "45-60"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 7.72,
+      "fps": 59.7,
+      "p95GapMs": 19.8,
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 19.1,
+      "fps": 52.4,
+      "p95GapMs": 38.4,
+      "band": "45-60"
+    },
+    {
+      "level": 1,
+      "scale": 0.85,
+      "view": "wide",
+      "msBackToBack": 16.56,
+      "fps": 58.7,
+      "p95GapMs": 19.1,
+      "band": "45-60"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 13.43,
+      "fps": 59.7,
+      "p95GapMs": 18.7,
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 9.92,
+      "fps": 59.7,
+      "p95GapMs": 18.7,
+      "band": "60+"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 17.48,
+      "fps": 56,
+      "p95GapMs": 35.1,
+      "band": "45-60"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 12.93,
+      "fps": 59.7,
+      "p95GapMs": 18.5,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 15.56,
+      "fps": 59.7,
+      "p95GapMs": 18.3,
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 6.4,
+      "fps": 59.7,
+      "p95GapMs": 19.4,
+      "band": "60+"
+    }
+  ],
+  "errors": [],
+  "where": "phone Chrome"
+}

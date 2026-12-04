@@ -1,0 +1,133 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    1920,
+    1080
+  ],
+  "backing": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "meshes": 553,
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 3,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 18.81,
+      "fps": 51.3,
+      "p95GapMs": 21.1,
+      "band": "45-60"
+    },
+    {
+      "level": 3,
+      "scale": 0.85,
+      "view": "street",
+      "msBackToBack": 15.07,
+      "fps": 60,
+      "p95GapMs": 17.8,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 11.8,
+      "fps": 60,
+      "p95GapMs": 17.8,
+      "band": "60+"
+    },
+    {
+      "level": 2,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 20.73,
+      "fps": 42.9,
+      "p95GapMs": 26.2,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 12.74,
+      "fps": 59.5,
+      "p95GapMs": 19.9,
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 4.76,
+      "fps": 60,
+      "p95GapMs": 18.1,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 16.17,
+      "fps": 60,
+      "p95GapMs": 17.8,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 0.85,
+      "view": "wide",
+      "msBackToBack": 12.98,
+      "fps": 60,
+      "p95GapMs": 17.9,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 9.78,
+      "fps": 60,
+      "p95GapMs": 17.9,
+      "band": "60+"
+    },
+    {
+      "level": 2,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 12.33,
+      "fps": 60,
+      "p95GapMs": 21.5,
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 11.64,
+      "fps": 59.7,
+      "p95GapMs": 22.7,
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 7.17,
+      "fps": 60,
+      "p95GapMs": 18.9,
+      "band": "60+"
+    }
+  ],
+  "errors": [],
+  "where": "headless Chrome"
+}

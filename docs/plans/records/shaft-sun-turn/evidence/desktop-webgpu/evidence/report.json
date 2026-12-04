@@ -1,0 +1,108 @@
+{
+  "backend": "webgpu",
+  "canvas": "webgpu",
+  "keptDrew": 0,
+  "kept": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      8.5,
+      7,
+      4.5
+    ],
+    "above": [
+      94.4,
+      81.5,
+      54.6
+    ],
+    "beyond": [
+      60.1,
+      51.8,
+      34
+    ]
+  },
+  "freshDrew": 1,
+  "fresh": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      8.5,
+      7,
+      4.4
+    ],
+    "above": [
+      94.3,
+      81.4,
+      54.5
+    ],
+    "beyond": [
+      60.1,
+      51.7,
+      34
+    ]
+  },
+  "keptAgainstFresh": {
+    "meanAbsDiff": 0.041,
+    "changed": 0
+  },
+  "freshAgainstFresh": {
+    "meanAbsDiff": 0.043,
+    "changed": 0
+  },
+  "sweepPictures": 6,
+  "afterSweep": {
+    "under": [
+      0,
+      0,
+      0
+    ],
+    "mid": [
+      24.8,
+      20.9,
+      13.7
+    ],
+    "above": [
+      102.2,
+      87.5,
+      59.2
+    ],
+    "beyond": [
+      68.4,
+      58.6,
+      39.5
+    ]
+  },
+  "highDrew": 1,
+  "high": {
+    "under": [
+      13.6,
+      11.1,
+      7.4
+    ],
+    "mid": [
+      107.4,
+      92.9,
+      63.1
+    ],
+    "above": [
+      118.9,
+      103.4,
+      70
+    ],
+    "beyond": [
+      81.4,
+      69.7,
+      47
+    ]
+  },
+  "setLook": [
+    "updated"
+  ],
+  "errors": []
+}

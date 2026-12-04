@@ -6,8 +6,8 @@ vivo V40 (V2348, Android 16), Chrome 157, WebGPU, over wireless ADB with the
 page served from the Mac through `adb reverse` (a secure `localhost` page, as
 the published HTTPS site is).
 
-Evidence, kept outside the repository: `EV` =
-`<workspace>/audits/shaft-sun-turn-2026-11-16/`.
+Evidence, in this repository since 2026-12-04: `EV` =
+[`evidence/`](evidence/).
 
 | Command                                                                                        | Result                                                              | Artifact                       |
 | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------ |

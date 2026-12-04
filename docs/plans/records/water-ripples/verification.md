@@ -5,8 +5,8 @@ Chrome through the repository's `chromeFixture`, 2026-11-16.
 
 - WebGL: `ANGLE (Apple, ANGLE Metal Renderer: Apple M4)`.
 - WebGPU: adapter `apple` / `metal-3`.
-- Evidence, kept outside the repository: `EV` =
-  `<workspace>/audits/water-ripples-2026-11-16/`.
+- Evidence, in this repository since 2026-12-04: `EV` =
+  [`evidence/`](evidence/).
 
 | Command                                                                                                                                   | Result                                      | Artifact                            |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------- |

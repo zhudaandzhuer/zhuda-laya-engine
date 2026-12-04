@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "critic": "Opus 5.5 as blind critic",
+  "pictures": [
+    "pose-0-0.00s.png",
+    "pose-1-2.00s.png",
+    "pose-2-4.00s.png",
+    "pose-3-6.00s.png",
+    "recording-f01.png",
+    "recording-f02.png",
+    "recording-f03.png",
+    "recording-f04.png",
+    "recording-f05.png",
+    "recording-f06.png"
+  ],
+  "defects": [
+    {
+      "kind": "other",
+      "severity": "major",
+      "picture": "pose-3-6.00s.png",
+      "where": "Horizon across the full width (about y 150-195): a dark brown-grey band sits between the pale sky haze and the grey ground. Its lower edge is a visible, slightly curved line where the asphalt stops, so the ground looks like a finite disc that ends before the horizon. It does not fade into fog."
+    },
+    {
+      "kind": "flat-light",
+      "severity": "major",
+      "picture": "pose-3-6.00s.png",
+      "where": "All three containers cast long, dark shadows toward the lower left, so the sun is behind them on the upper right. Yet the container faces turned toward the camera, which face away from the sun (middle container front about x 330-460, right container end and long side about x 620-960, y 290-540), are almost as bright white as the sunlit roofs. Light gives the boxes little shape, and the bright shaded faces don't match the dark cast shadows."
+    },
+    {
+      "kind": "other",
+      "severity": "major",
+      "picture": "pose-1-2.00s.png",
+      "where": "Every container wall repeats the same rust curl (top row) and the same rust drip (bottom row) on a strict, evenly spaced grid, about six identical copies per row across each panel (left wall x 0-245, middle x 355-580, right x 640-960). The texture tiling is obvious. The same repeat shows in pose-0, pose-2, pose-3 and all recording frames."
+    },
+    {
+      "kind": "other",
+      "severity": "major",
+      "picture": "pose-3-6.00s.png",
+      "where": "The asphalt ground shows a regular grid of lighter blotches that repeat at fixed intervals from the mid-ground to the horizon (about y 190-400). The texture tiling is clearly visible. The same repeating light patches show in pose-0 (y 300-540) and in the recording frames."
+    },
+    {
+      "kind": "flat-light",
+      "severity": "major",
+      "picture": "pose-1-2.00s.png",
+      "where": "The four concrete barriers in the foreground (y 295-445) show no contact darkening or cast shadow where their plinths meet the asphalt. The ground right under each base is the same tone as the open ground, so the barriers look pasted on rather than resting on it. The same holds for the barriers in pose-0, pose-2 and recording-f01 to f06."
+    },
+    {
+      "kind": "flat-light",
+      "severity": "minor",
+      "picture": "pose-0-0.00s.png",
+      "where": "Horizon at about y 262-270: the distant asphalt stays dark and fully saturated right up to a perfectly straight, hard line against the bright sky haze. There is no aerial perspective or fog on the ground, so the scene has little depth. The same hard horizon shows in pose-1, pose-2 and recording-f01 to f06 (about y 172)."
+    },
+    {
+      "kind": "other",
+      "severity": "minor",
+      "picture": "pose-2-4.00s.png",
+      "where": "The near-left wall panel (x 0-130, y 160-540) is magnified: its texture is soft and low-resolution, and the rust marks are blurry, smeared brown blobs, clearly lower in detail than the rest of the frame."
+    },
+    {
+      "kind": "aliasing",
+      "severity": "minor",
+      "picture": "pose-2-4.00s.png",
+      "where": "The asphalt in the foreground and mid-ground (bottom half, especially y 400-540) is built from pixel-sized, high-contrast white speckles that look undersampled. This kind of detail tends to sparkle in motion. At the 640x360 recording size no clear frame-to-frame crawl can be confirmed."
+    },
+    {
+      "kind": "other",
+      "severity": "minor",
+      "picture": "pose-3-6.00s.png",
+      "where": "The container roofs (right container about x 640-950, y 255-350; middle container roof) reuse the wall texture, including rust drip marks that only make sense on a vertical face. The roofs read as walls laid flat."
+    }
+  ]
+}

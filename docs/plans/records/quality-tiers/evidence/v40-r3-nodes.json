@@ -1,0 +1,298 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    411,
+    818
+  ],
+  "backing": [
+    823,
+    1749
+  ],
+  "devicePixelRatio": 2.625,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+  "meshes": 553,
+  "town": "a node each",
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 3,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 54.6,
+      "msIssued": 6.85,
+      "fps": 18.2,
+      "p95GapMs": 85,
+      "draws": 793,
+      "targets": 67,
+      "allFps": [
+        18.1,
+        18.2,
+        18.5
+      ],
+      "band": "10-45"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 20.1,
+      "msIssued": 6.41,
+      "fps": 48.1,
+      "p95GapMs": 39.7,
+      "draws": 792,
+      "targets": 65,
+      "allFps": [
+        48.1,
+        48.1,
+        47.7
+      ],
+      "band": "45-60"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 21.98,
+      "msIssued": 6.54,
+      "fps": 44.7,
+      "p95GapMs": 41.1,
+      "draws": 792,
+      "targets": 61,
+      "allFps": [
+        44.6,
+        44.8,
+        44.7
+      ],
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 15.52,
+      "msIssued": 6.25,
+      "fps": 59.8,
+      "p95GapMs": 18.1,
+      "draws": 790,
+      "targets": 57,
+      "allFps": [
+        59.8,
+        59.8,
+        59.8
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 25.13,
+      "msIssued": 6.64,
+      "fps": 39.2,
+      "p95GapMs": 45,
+      "draws": 745,
+      "targets": 48,
+      "allFps": [
+        38.6,
+        39.3,
+        39.2
+      ],
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 16.99,
+      "msIssued": 6.44,
+      "fps": 57.4,
+      "p95GapMs": 19.8,
+      "draws": 746,
+      "targets": 50,
+      "allFps": [
+        57.4,
+        57.1,
+        57.5
+      ],
+      "band": "45-60"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "street",
+      "msBackToBack": 12.19,
+      "msIssued": 6.22,
+      "fps": 59.8,
+      "p95GapMs": 18.1,
+      "draws": 744,
+      "targets": 46,
+      "allFps": [
+        59.7,
+        59.8,
+        59.8
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 7.88,
+      "msIssued": 3.1,
+      "fps": 59.8,
+      "p95GapMs": 19.5,
+      "draws": 280,
+      "targets": 8,
+      "allFps": [
+        59.9,
+        59.8,
+        59.7
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 36.66,
+      "msIssued": 8.44,
+      "fps": 27.3,
+      "p95GapMs": 54.7,
+      "draws": 1148,
+      "targets": 67,
+      "allFps": [
+        27.2,
+        27.3,
+        27.3
+      ],
+      "band": "10-45"
+    },
+    {
+      "level": 3,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 15.5,
+      "msIssued": 8.52,
+      "fps": 59.7,
+      "p95GapMs": 18.4,
+      "draws": 1147,
+      "targets": 65,
+      "allFps": [
+        59.8,
+        59.7,
+        59.7
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 2,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 17.72,
+      "msIssued": 8.53,
+      "fps": 56.4,
+      "p95GapMs": 33.6,
+      "draws": 1147,
+      "targets": 61,
+      "allFps": [
+        56.4,
+        56.4,
+        56.2
+      ],
+      "band": "45-60"
+    },
+    {
+      "level": 2,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 12.84,
+      "msIssued": 8.49,
+      "fps": 59.7,
+      "p95GapMs": 18.3,
+      "draws": 1145,
+      "targets": 57,
+      "allFps": [
+        59.7,
+        59.7,
+        59.7
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 19.01,
+      "msIssued": 8.54,
+      "fps": 52.8,
+      "p95GapMs": 37.7,
+      "draws": 1112,
+      "targets": 48,
+      "allFps": [
+        52.8,
+        52.8,
+        52.3
+      ],
+      "band": "45-60"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 13.38,
+      "msIssued": 8.06,
+      "fps": 59.7,
+      "p95GapMs": 18.4,
+      "draws": 1113,
+      "targets": 50,
+      "allFps": [
+        59.8,
+        59.7,
+        59.4
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 0.5,
+      "view": "wide",
+      "msBackToBack": 10.17,
+      "msIssued": 8.03,
+      "fps": 59.8,
+      "p95GapMs": 18.6,
+      "draws": 1111,
+      "targets": 46,
+      "allFps": [
+        59.8,
+        59.8,
+        59.8
+      ],
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 6.59,
+      "msIssued": 3.83,
+      "fps": 59.8,
+      "p95GapMs": 19.4,
+      "draws": 369,
+      "targets": 8,
+      "allFps": [
+        59.8,
+        59.7,
+        59.8
+      ],
+      "band": "60+"
+    }
+  ],
+  "errors": [],
+  "where": "phone Chrome"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "webgpu",
+  "leafShare": 0.283,
+  "status": {
+    "wind": true,
+    "coverage": true,
+    "passes": 2
+  },
+  "pageBackend": "webgpu",
+  "canvas": "webgpu",
+  "marks": {
+    "wind": 1,
+    "keep": 1
+  },
+  "windy": {
+    "leavesMoved": 3513,
+    "shadowMoved": 3487
+  },
+  "still": {
+    "leavesMoved": 0,
+    "shadowMoved": 0
+  },
+  "farKept": {
+    "count": 412,
+    "area": 774,
+    "share": 0.532
+  },
+  "farThin": {
+    "count": 49,
+    "area": 684,
+    "share": 0.072
+  },
+  "errors": []
+}

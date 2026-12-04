@@ -1,0 +1,45 @@
+{
+  "backend": "webgpu",
+  "view": "1280x720, DPR 1, water over the whole view",
+  "rounds": 7,
+  "framesPerRound": 120,
+  "msPerFrame": {
+    "none": 3.874,
+    "oneStill": 4.11,
+    "fourMoving": 5.273
+  },
+  "extraMs": {
+    "oneStill": 0.236,
+    "fourMoving": 1.399
+  },
+  "all": {
+    "none": [
+      3.783,
+      3.62,
+      3.874,
+      3.756,
+      3.929,
+      3.879,
+      3.993
+    ],
+    "oneStill": [
+      3.938,
+      4.11,
+      4.024,
+      4.318,
+      3.895,
+      4.305,
+      4.25
+    ],
+    "fourMoving": [
+      4.934,
+      5.206,
+      5.196,
+      5.458,
+      5.273,
+      5.299,
+      5.321
+    ]
+  },
+  "errors": []
+}

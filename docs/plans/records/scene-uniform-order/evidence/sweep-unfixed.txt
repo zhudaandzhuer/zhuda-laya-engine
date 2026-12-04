@@ -1,0 +1,27 @@
+PASS verify-film-scene 5s
+FAIL verify-film-look 2s :: AssertionError [ERR_ASSERTION]: fog changes the distant frame
+    at file://<workspace>/engines/zhuda-laya-engine/.claude/worktrees/angry-varahamihira-a9083c/scripts/verify-film-look.mjs:147:10 {
+PASS verify-film-model 6s
+PASS verify-film-reflector 6s
+PASS verify-film-fog 6s
+PASS verify-film-animation 6s
+FAIL verify-film-environment 1s :: AssertionError [ERR_ASSERTION]: behind: the mirror shows the red lamp, got 0,0,0
+    at check (file://<workspace>/engines/zhuda-laya-engine/.claude/worktrees/angry-varahamihira-a9083c/scripts/verify-film-environment.mjs:89:10)
+PASS verify-film-water 7s
+FAIL verify-film-remount 2s :: AssertionError [ERR_ASSERTION]: no stray colour in the creases
++ actual - expected
+FAIL verify-quality-route 2s :: AssertionError [ERR_ASSERTION]: day-yard: the frame raises no metrics flag
++ actual - expected
+PASS verify-film-highlights 6s
+PASS verify-film-reflections 6s
+PASS verify-film-variation 6s
+FAIL verify-film-point-shadow 1s :: AssertionError [ERR_ASSERTION]: identical frame after other scenes were mounted
+    at file://<workspace>/engines/zhuda-laya-engine/.claude/worktrees/angry-varahamihira-a9083c/scripts/verify-film-point-shadow.mjs:249:10 {
+PASS verify-film-shapes 6s
+PASS verify-film-colours 6s
+PASS verify-film-bounce 8s
+PASS verify-film-decals 6s
+PASS verify-film-clouds 6s
+FAIL verify-film-finishes 1s :: AssertionError [ERR_ASSERTION]: under a clear coat it has one (26.5 -> 0)
+    at file://<workspace>/engines/zhuda-laya-engine/.claude/worktrees/angry-varahamihira-a9083c/scripts/verify-film-finishes.mjs:89:10 {
+FAIL unfixed: 14 of 20 failed: verify-film-look, verify-film-environment, verify-film-remount, verify-quality-route, verify-film-point-shadow, verify-film-finishes

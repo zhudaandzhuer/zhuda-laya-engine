@@ -1,0 +1,82 @@
+{
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "ready": true,
+  "errors": [],
+  "renderer": "webgl",
+  "r": {
+    "computeSupported": false,
+    "gpuMs": 1558,
+    "cpuMs": 1657,
+    "volume": {
+      "points": 4860000,
+      "size": [
+        225,
+        96,
+        225
+      ],
+      "gpuBackend": "cpu",
+      "cpuBackend": "cpu",
+      "largestDifference": 0,
+      "signFlips": 0
+    },
+    "mesh": {
+      "gpu": {
+        "vertices": 120220,
+        "count": 1,
+        "closed": true
+      },
+      "cpu": {
+        "vertices": 120220,
+        "count": 1,
+        "closed": true
+      },
+      "withStones": {
+        "vertices": 123824,
+        "count": 4,
+        "closed": true
+      },
+      "largestMove": 0
+    },
+    "liveAfterFirst": 0,
+    "cancelBefore": {
+      "ok": false,
+      "name": "AbortError",
+      "message": "signal is aborted without reason"
+    },
+    "cancelDuring": {
+      "ok": false,
+      "name": "AbortError",
+      "message": "signal is aborted without reason"
+    },
+    "timeout": {
+      "ok": false,
+      "name": "TimeoutError",
+      "message": "Density volume timed out after 1 ms (4860000 grid points); pass a larger timeoutMs or a larger cellSize"
+    },
+    "wrongGlsl": {
+      "ok": true,
+      "backend": "cpu"
+    },
+    "throwing": {
+      "ok": false,
+      "name": "Error",
+      "message": "bad rock"
+    },
+    "liveAfterFailures": 0,
+    "cycles": {
+      "count": 30,
+      "liveBefore": 0,
+      "liveAfter": 0,
+      "buffersMade": 0,
+      "heapBefore": 125372228,
+      "heapAfter": 110176432
+    }
+  },
+  "backend": {
+    "selected": "webgl",
+    "adapter": null
+  },
+  "rendererErrors": [],
+  "consoleErrors": [],
+  "gpuWarnings": []
+}

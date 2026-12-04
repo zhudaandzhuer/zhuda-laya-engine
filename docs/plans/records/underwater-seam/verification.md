@@ -14,8 +14,8 @@ Date: 2026-11-21
 - The consumer: `films/pelagic-grove`, built for WebGPU against this
   checkout into a folder of its own (`dist/webgpu-engine-fix`); its own
   `dist/webgpu` and its sources were not touched.
-- Pictures (outside this repository):
-  `ZhudaGameCenter/audits/underwater-seam-2026-11-21/`.
+- Pictures (in this repository since 2026-12-04):
+  [`evidence/`](evidence/).
 
 ## Checks
 

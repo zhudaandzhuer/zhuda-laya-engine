@@ -1,0 +1,76 @@
+{
+  "renderer": "webgpu",
+  "gpu": "WebGPU apple metal-3 (ready)",
+  "view": {
+    "wet": {
+      "far": [
+        0,
+        75.6,
+        124.2
+      ],
+      "near": [
+        0,
+        98.3,
+        107.2
+      ]
+    },
+    "dry": {
+      "far": [
+        177.2,
+        193,
+        208.5
+      ],
+      "near": [
+        161.8,
+        154.8,
+        135.6
+      ]
+    },
+    "metrics": {
+      "width": 480,
+      "height": 270,
+      "meanLuminance": 0.235,
+      "luminance": {
+        "p05": 0.129,
+        "p50": 0.231,
+        "p95": 0.333
+      },
+      "clippedShare": 0,
+      "crushedShare": 0,
+      "saturation": 1,
+      "vivid": [
+        {
+          "hue": "cyan",
+          "share": 0.3084
+        },
+        {
+          "hue": "azure",
+          "share": 0.3528
+        }
+      ],
+      "hardEdgeShare": 0,
+      "flags": []
+    }
+  },
+  "caustics": {
+    "spreadWith": 14.12,
+    "spreadWithout": 9.78,
+    "movedPixels": 65828
+  },
+  "window": {
+    "window": [
+      55.8,
+      167.3,
+      189.3
+    ],
+    "reflected": [
+      0,
+      103.3,
+      148.7
+    ]
+  },
+  "above": {
+    "differingPixels": 0
+  },
+  "glErrors": []
+}

@@ -1,0 +1,89 @@
+{
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "ready": true,
+  "errors": [],
+  "renderer": "webgpu",
+  "r": {
+    "computeSupported": true,
+    "gpuMs": 341,
+    "cpuMs": 1573,
+    "volume": {
+      "points": 4860000,
+      "size": [
+        225,
+        96,
+        225
+      ],
+      "gpuBackend": "webgpu",
+      "cpuBackend": "cpu",
+      "largestDifference": 9.5367431640625e-7,
+      "signFlips": 0
+    },
+    "mesh": {
+      "gpu": {
+        "vertices": 120220,
+        "count": 1,
+        "closed": true
+      },
+      "cpu": {
+        "vertices": 120220,
+        "count": 1,
+        "closed": true
+      },
+      "withStones": {
+        "vertices": 123824,
+        "count": 4,
+        "closed": true
+      },
+      "largestMove": 0.0005730986595153809
+    },
+    "liveAfterFirst": 0,
+    "cancelBefore": {
+      "ok": false,
+      "name": "AbortError",
+      "message": "signal is aborted without reason"
+    },
+    "cancelDuring": {
+      "ok": false,
+      "name": "AbortError",
+      "message": "signal is aborted without reason"
+    },
+    "timeout": {
+      "ok": false,
+      "name": "TimeoutError",
+      "message": "Density volume timed out after 1 ms (4860000 grid points); pass a larger timeoutMs or a larger cellSize"
+    },
+    "wrongGlsl": {
+      "ok": false,
+      "name": "Error",
+      "message": "Density volume: the GPU density differs from the JavaScript density by 1.2599999952316283 at grid point 1252968 (tolerance 0.00015000000000000001); the GLSL and the JavaScript must be the same field"
+    },
+    "throwing": {
+      "ok": false,
+      "name": "Error",
+      "message": "bad rock"
+    },
+    "liveAfterFailures": 0,
+    "cycles": {
+      "count": 30,
+      "liveBefore": 0,
+      "liveAfter": 0,
+      "buffersMade": 99,
+      "heapBefore": 158629421,
+      "heapAfter": 150405493
+    }
+  },
+  "backend": {
+    "selected": "webgpu",
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    }
+  },
+  "rendererErrors": [],
+  "consoleErrors": [],
+  "gpuWarnings": []
+}

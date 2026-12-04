@@ -1,0 +1,89 @@
+{
+  "renderer": "webgpu",
+  "cssSize": [
+    411,
+    818
+  ],
+  "backing": [
+    823,
+    1749
+  ],
+  "devicePixelRatio": 2.625,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36",
+  "meshes": 553,
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 3,
+      "view": "street",
+      "msBackToBack": 67.62,
+      "fps": 15.8,
+      "p95GapMs": 76.8,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "view": "street",
+      "msBackToBack": 44.51,
+      "fps": 23.4,
+      "p95GapMs": 48.7,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "view": "street",
+      "msBackToBack": 27.47,
+      "fps": 36.9,
+      "p95GapMs": 39.7,
+      "band": "10-45"
+    },
+    {
+      "level": 0,
+      "view": "street",
+      "msBackToBack": 7.02,
+      "fps": 59.7,
+      "p95GapMs": 19.4,
+      "band": "60+"
+    },
+    {
+      "level": 3,
+      "view": "wide",
+      "msBackToBack": 50.89,
+      "fps": 20.7,
+      "p95GapMs": 55.5,
+      "band": "10-45"
+    },
+    {
+      "level": 2,
+      "view": "wide",
+      "msBackToBack": 38.65,
+      "fps": 27,
+      "p95GapMs": 69.1,
+      "band": "10-45"
+    },
+    {
+      "level": 1,
+      "view": "wide",
+      "msBackToBack": 23.38,
+      "fps": 42.6,
+      "p95GapMs": 31.5,
+      "band": "10-45"
+    },
+    {
+      "level": 0,
+      "view": "wide",
+      "msBackToBack": 6.15,
+      "fps": 59.7,
+      "p95GapMs": 19.2,
+      "band": "60+"
+    }
+  ],
+  "errors": [],
+  "where": "phone Chrome"
+}

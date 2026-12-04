@@ -1,0 +1,86 @@
+{
+  "renderer": "webgl",
+  "cssSize": [
+    1920,
+    1080
+  ],
+  "backing": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "dprCap": 2,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "meshes": 553,
+  "town": "instanced, 83 groups",
+  "grass": {
+    "patches": 0,
+    "blades": 0,
+    "vertices": 0,
+    "pending": 0
+  },
+  "rows": [
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "street",
+      "msBackToBack": 5.83,
+      "msIssued": 0.84,
+      "fps": 60,
+      "p95GapMs": 17.9,
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 8.51,
+      "msIssued": 0.95,
+      "fps": 60,
+      "p95GapMs": 17.8,
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "street",
+      "msBackToBack": 3.21,
+      "msIssued": 0.19,
+      "fps": 60,
+      "p95GapMs": 18.1,
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 0.7,
+      "view": "wide",
+      "msBackToBack": 5.66,
+      "msIssued": 0.82,
+      "fps": 60,
+      "p95GapMs": 18.3,
+      "band": "60+"
+    },
+    {
+      "level": 1,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 7.89,
+      "msIssued": 1.03,
+      "fps": 60,
+      "p95GapMs": 18.3,
+      "band": "60+"
+    },
+    {
+      "level": 0,
+      "scale": 1,
+      "view": "wide",
+      "msBackToBack": 2.38,
+      "msIssued": 0.21,
+      "fps": 60,
+      "p95GapMs": 18.2,
+      "band": "60+"
+    }
+  ],
+  "errors": [],
+  "where": "headless Chrome"
+}
