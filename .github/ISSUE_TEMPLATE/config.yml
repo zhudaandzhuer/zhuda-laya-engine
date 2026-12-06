@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A question, or a game you made
+    url: https://github.com/zhudaandzhuer/zhuda-laya-engine/discussions
+    about: Ask how to do something, or show what you built with the engine.
+  - name: A security problem
+    url: https://github.com/zhudaandzhuer/zhuda-laya-engine/security/advisories/new
+    about: Report it privately, not in a public issue.

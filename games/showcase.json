@@ -1,0 +1,86 @@
+{
+  "about": "The cards of the public gallery (scripts/build-showcase.mjs), in the order shown. A game's title comes from its public/index.html, its shape from zhuda.config.json, its picture from games/showcase/<id>.jpg. 'bot' is the address query that lets the game's own bot play; 'demo' one that opens a sample save. Both are optional.",
+  "games": [
+    {
+      "id": "zhuda-hunt",
+      "kind": "3D hunting action",
+      "kindZh": "3D 狩獵動作",
+      "play": "Read the beast's wind-up, roll through it, cut when it recovers. WASD, J light, K heavy, Space rolls.",
+      "playZh": "看巨獸起手、翻滾穿過去、趁牠收招出刀。WASD 移動，J 輕斬、K 重劈、空白翻滾。",
+      "route": "hunting-action-3d",
+      "bot": "quest=q1&auto=careful"
+    },
+    {
+      "id": "zhuda-guard",
+      "kind": "3D tower defence",
+      "kindZh": "3D 塔防",
+      "play": "Twelve waves on a mountain road. Build arrow, fire and ice towers on the stone slots.",
+      "playZh": "十二波荒獸衝向村口，在路邊石台蓋箭樓、火爐、冰塔。",
+      "route": "tower-defence-3d",
+      "bot": "auto=1&speed=2"
+    },
+    {
+      "id": "zhuda-wardrobe",
+      "kind": "3D wardrobe",
+      "kindZh": "3D 換裝",
+      "play": "One character, 32 parts on one skeleton, recoloured and swapped while she walks. Nothing clips through.",
+      "playZh": "一個角色、32 件零件穿在同一副骨架上，邊走邊換、可換色，不穿模。",
+      "route": "outfit-swap-3d",
+      "bot": "auto=1&spin=1"
+    },
+    {
+      "id": "zhuda-swarm",
+      "kind": "Survivors-like",
+      "kindZh": "割草生存",
+      "play": "Walk; the weapons fire by themselves. Pick one of three on every level. Drag anywhere or WASD.",
+      "playZh": "走位就好，武器自己打；每升一級三選一。拖曳螢幕或 WASD。",
+      "route": "survivors-2d",
+      "bot": "auto=1"
+    },
+    {
+      "id": "zhuda-jump",
+      "kind": "Tile platformer",
+      "kindZh": "平台跳躍",
+      "play": "Three levels. Arrows or A D to move, Space to jump; hold it to jump higher.",
+      "playZh": "三關。← → 或 A D 移動，空白鍵跳，按久跳得高。",
+      "route": "platformer-2d",
+      "bot": "level=1&auto=1"
+    },
+    {
+      "id": "zhuda-match",
+      "kind": "Match-three",
+      "kindZh": "三消",
+      "play": "Four levels. Swap two fruits to line up three.",
+      "playZh": "四關。交換兩顆水果，湊三顆一排。",
+      "route": "match-three-2d",
+      "bot": "auto=1"
+    },
+    {
+      "id": "zhuda-merge",
+      "kind": "Merge board",
+      "kindZh": "合成",
+      "play": "Tap a source for an ingredient, drag two alike together, serve the customers' orders.",
+      "playZh": "點菜籃拿食材，把兩個一樣的拖在一起，湊齊客人的訂單。",
+      "route": "merge-2d",
+      "demo": "demo=1"
+    },
+    {
+      "id": "zhuda-idle",
+      "kind": "Idle game with summons",
+      "kindZh": "放置抽卡",
+      "play": "Summon, field five, let them push the stages. No purchases: everything is earned by playing.",
+      "playZh": "召喚、五人上陣自動推關。沒有儲值，全部靠玩得到。",
+      "route": "idle-gacha-2d",
+      "demo": "demo=1"
+    },
+    {
+      "id": "zhuda-beat",
+      "kind": "Four-lane rhythm",
+      "kindZh": "四軌節奏",
+      "play": "Two songs mixed in the page. Press D F J K, or tap the lane, when the note meets the line.",
+      "playZh": "兩首在頁面裡即時合成的歌。音符到線上時按 D F J K，或點那一軌。",
+      "route": "rhythm-2d",
+      "bot": "auto=1"
+    }
+  ]
+}

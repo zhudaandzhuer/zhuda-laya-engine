@@ -1,0 +1,50 @@
+name: Something does not work
+description: The engine, a tool or a reference game does something other than what its page says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A report that can be run again gets fixed; one that cannot gets a question back.
+        English or Chinese are both fine. 中文也可以。
+  - type: input
+    id: version
+    attributes:
+      label: Engine version or commit
+      description: The tag or commit your game pins, or `git rev-parse HEAD` in a checkout.
+      placeholder: v2.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happens
+      options:
+        - Build or command-line tool (Node)
+        - Desktop browser
+        - Phone browser
+        - WeChat or another mini-game host
+        - MCP server or an agent tool
+        - Documentation or a route
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps that show it
+      description: The commands or the smallest code that shows it, from a clean checkout or from `zhuda-laya-init`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what the page said would happen
+      description: Paste the error, the Doctor line or a picture. Name the guide or route you were following.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, browser and version, device and GPU when it is about drawing.

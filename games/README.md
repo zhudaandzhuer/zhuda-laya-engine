@@ -5,7 +5,11 @@ worked example behind one [route](../docs/routes/README.md), and together they a
 test for the engine: `npm run verify:games` builds, type-checks, doctors and tests every one of
 them against the engine as it is in this commit.
 
-![The nine reference games](../docs/assets/reference-games.jpg)
+[![The nine reference games](../docs/assets/reference-games.jpg)](https://zhudaandzhuer.github.io/zhuda-laya-engine/)
+
+**[Play them in the browser](https://zhudaandzhuer.github.io/zhuda-laya-engine/).** The page is built from this folder by
+`node scripts/build-showcase.mjs` and published by the `pages.yml` workflow on every push that
+touches a game or the engine; the cards are in [`showcase.json`](showcase.json).
 
 They are **test consumers, not finished products**. Their rules are covered by tests and by bots
 that play them through; each has a recorded run with real mouse, key or pointer input in a headless
@@ -50,6 +54,20 @@ Useful addresses: `index.html?auto=1` lets the game's bot play; most games also 
 `tools/characters/` is the kit the wardrobe's body and garments are made and measured with: a
 character from shapes on a skeleton, clothes that nothing comes through, in Node
 ([its README](tools/characters/README.md)).
+
+## The public page
+
+```sh
+npm run verify:games                 # or build the games you changed
+node scripts/build-showcase.mjs      # dist/showcase/: index.html, play/<game>/, shots/
+node scripts/serve.mjs dist/showcase 8893
+```
+
+A new game needs an entry in [`showcase.json`](showcase.json) (kind, one line on how to play in
+English and Chinese, its route, and the address query of its bot or of a sample save) and a
+picture at `games/showcase/<game>.jpg` (800 px wide, or 640 px high for a portrait game,
+taken while the game is being played). The script stops when either is missing, and
+`tests/showcase.test.mjs` says so before the workflow does.
 
 ## Record a run
 

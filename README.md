@@ -7,7 +7,9 @@ games with TypeScript, a command line and coding agents. Every way of building s
 engine is written down as a **route**, and the games those routes were written from live in this
 repository and are rebuilt and tested with the engine.
 
-[![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](https://nodejs.org/)
+**[▶ Play the nine reference games in your browser](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**: nothing to install, and each has a bot you can watch play it.
+
+[![Verify](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml) [![Release](https://img.shields.io/github/v/release/zhudaandzhuer/zhuda-laya-engine?color=f59e0b)](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases) [![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](https://nodejs.org/)
 
 <a href="#support-this-engine"><img src="docs/assets/sponsor-pass.svg" alt="Support Zhuda — fund the next frame. SOL and USDC on Solana." width="1280" /></a>
 
@@ -55,9 +57,9 @@ node packages/mcp-server/index.mjs --tool get_route --args '{"id":"new-game-proj
 
 ## Reference games
 
-[![The nine reference games](docs/assets/reference-games.jpg)](games/README.md)
+[![The nine reference games](docs/assets/reference-games.jpg)](https://zhudaandzhuer.github.io/zhuda-laya-engine/)
 
-Nine small games under [`games/`](games/README.md) are consumers of the engine in this checkout:
+**[Play them here](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**, on a computer or a phone. Nine small games under [`games/`](games/README.md) are consumers of the engine in this checkout:
 a 3D hunting action game, a 3D tower defence, a 3D wardrobe, an idle game with summons, a
 survivors-like, a merge board, a tile platformer, a match-three and a rhythm game. Each is the worked example of one route,
 and `npm run verify:games` builds, type-checks, doctors and tests all of them against the engine
@@ -91,7 +93,14 @@ checkout: [the prefab library](docs/prefab-library.md).
 
 **[PLAY ON ITCH.IO →](https://zhudaandzhuer.itch.io/zhuda-rainy-night-murder)**
 
-The game, its art, voices and deployment belong to its own project and are not part of this repository.
+Two more, each a small game finished and published on the 2.0 line:
+
+| | |
+| --- | --- |
+| [![Zhuer: Fish Them Out!](https://img.itch.zone/aW1nLzMyNDI1NjE5LnBuZw==/315x250%23c/rAmOME.png)](https://zhudaandzhuer.itch.io/zhuer-fish-them-out) | **[Zhuer: Fish Them Out!](https://zhudaandzhuer.itch.io/zhuer-fish-them-out)** The pigs fell into the sea: swing a bamboo pole, catch them when they wave, drop them on the raft. Built with 2.0.0. |
+| [![Zhuer Can't Sleep: Counting Pigs](https://img.itch.zone/aW1nLzMyMjYzMjAyLnBuZw==/315x250%23c/lKo3id.png)](https://zhudaandzhuer.itch.io/zhuer-cant-sleep-counting-pigs) | **[Zhuer Can't Sleep: Counting Pigs](https://zhudaandzhuer.itch.io/zhuer-cant-sleep-counting-pigs)** Herd piglets into the mud, watch them leap the fence, count to 100,000 through six dreams. Started on 1.18.0, moved to 2.0. |
+
+These games, their art, voices and deployment belong to their own projects and are not part of this repository. Made something with the engine? [Show it in Discussions](https://github.com/zhudaandzhuer/zhuda-laya-engine/discussions) and it can be listed here.
 
 ## What is in the engine
 
@@ -227,7 +236,13 @@ scripts/, tests/        Browser checks (npm run verify:<name>) and Node tests
 
 **This checkout is 2.1.0**, tagged `v2.1.0` on [the engine's own repository](https://github.com/zhudaandzhuer/zhuda-laya-engine); 2.0.0 was tagged in the owner's verification repository only, so the release before it there is [v1.17.0](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases/tag/v1.17.0) · The version source of truth is `package.json`; `zhuda.config.json`, the lockfile and generated manifests must match it. Older tags such as v1.1.0 are historical releases, not the current SDK. What each release added is in the [changelog](CHANGELOG.md).
 
+**What a version number promises:** from 2.1.0 on, what a game can reach through the package (its entries, its declared types, its commands and the fields of `zhuda.config.json`) changes incompatibly only in a new major version, and only after one minor release that says so. A game pins a tag and stays there until it chooses to move. The exact terms are in the [release policy](docs/release-policy.md#what-a-version-number-promises).
+
 Maintained by [Zhuda](https://github.com/zhudaandzhuer). Rendering and physics come from [LayaAir / Layabox](https://layaair.com/). This is an independent fork; donations support Zhuda's work on this repository.
+
+## Contributing
+
+Reports, questions, routes and code are welcome, in English or Chinese: [how to contribute](CONTRIBUTING.md) · [code of conduct](CODE_OF_CONDUCT.md) · [security](SECURITY.md). Ask in [Discussions](https://github.com/zhudaandzhuer/zhuda-laya-engine/discussions); report what broke in [Issues](https://github.com/zhudaandzhuer/zhuda-laya-engine/issues/new/choose).
 
 ## Support this engine
 

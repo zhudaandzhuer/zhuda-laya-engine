@@ -5,6 +5,8 @@
 **基于 LayaAir 3.4.2，为 AI 编程代理打造的游戏 SDK 与工具链。** 使用 TypeScript、CLI 和编程代理开发 2D、3D 与 Spine 4.2 游戏。这个分支在上游引擎基础上增加模块依赖排序、组件注册、公开 SDK 类型、视觉移植检查和 MCP 服务；已提供的工作流可以脱离 LayaAir IDE 执行。
 在这个引擎上做每一种东西的做法都写成一份**路线**；写出这些路线的游戏就放在本仓库里，随引擎一起重建、一起测试。
 
+**[▶ 在浏览器里直接玩九款参考游戏](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**：不用安装，每款都能看机器人自己玩。
+
 [![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](../../LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](../../package.json)
 
 <a href="#支持这个引擎"><img src="../assets/sponsor-pass.svg" alt="支持豬大：让下一帧继续。通过 Solana 网络捐助 SOL 或 USDC。" width="1280" /></a>
@@ -49,7 +51,9 @@ node packages/mcp-server/index.mjs --tool get_route --args '{"id":"new-game-proj
 
 ## 参考游戏
 
-[![九款参考游戏](../assets/reference-games.jpg)](../../games/README.md)
+[![九款参考游戏](../assets/reference-games.jpg)](https://zhudaandzhuer.github.io/zhuda-laya-engine/)
+
+**[在这里直接玩](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**，电脑和手机都可以。
 
 [`games/`](../../games/README.md) 下的九款小游戏是本仓库引擎的消费项目：3D 狩猎动作、3D 塔防、3D 换装、放置抽卡、割草生存、合成、平台跳跃、三消、节奏。每一款是一份路线的实例；`npm run verify:games` 会用当前提交的引擎把它们全部构建、检查类型、跑 Doctor 和测试，所以引擎的改动弄坏了哪一款，在这里就会发现。
 
@@ -63,7 +67,12 @@ node packages/mcp-server/index.mjs --tool get_route --args '{"id":"new-game-proj
 
 **[在 itch.io 游玩 →](https://zhudaandzhuer.itch.io/zhuda-rainy-night-murder)**
 
-游戏本身、美术、配音与发布属于独立项目，不在本仓库内。
+另外两款，都是在 2.0 版本线上做完并发布的小游戏：
+
+- **[豬二：打撈吧！（Zhuer: Fish Them Out!）](https://zhudaandzhuer.itch.io/zhuer-fish-them-out)**：小猪掉进海里了，挥竹竿把招手求救的捞上木筏。使用 2.0.0 制作。
+- **[豬二睡不著：數豬豬（Zhuer Can't Sleep: Counting Pigs）](https://zhudaandzhuer.itch.io/zhuer-cant-sleep-counting-pigs)**：把小猪赶进泥巴、看它们跳过栅栏，在六个梦里数到十万。从 1.18.0 开始做，后来升到 2.0。
+
+这些游戏本身、美术、配音与发布属于各自的独立项目，不在本仓库内。你也用这个引擎做了东西？欢迎到 [Discussions](https://github.com/zhudaandzhuer/zhuda-laya-engine/discussions) 分享，可以列在这里。
 
 ## 引擎里有什么
 
@@ -107,7 +116,11 @@ scripts/、tests/        浏览器检查（npm run verify:<name>）与 Node 测�
 
 ## 版本
 
-**当前稳定版：[v1.17.0](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases/tag/v1.17.0)** · 版本唯一来源是根目录 `package.json`；`zhuda.config.json`、lockfile 与生成的 manifest 必须保持一致。v1.1.0 等旧 tag 仅代表历史发行版，不是当前 SDK。 每个版本增加了什么见[更新记录](../../CHANGELOG.md)。
+**当前稳定版：[v2.1.0](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases/tag/v2.1.0)** · 版本唯一来源是根目录 `package.json`；`zhuda.config.json`、lockfile 与生成的 manifest 必须保持一致。v1.1.0 等旧 tag 仅代表历史发行版，不是当前 SDK。 每个版本增加了什么见[更新记录](../../CHANGELOG.md)。
+
+**版本号的承诺：** 从 2.1.0 起，游戏通过这个包能用到的东西（入口、公开类型、命令、`zhuda.config.json` 的字段）只在新的主版本做不兼容的改动，而且要先有一个次版本明确预告。游戏固定在一个 tag 上，不主动升级就不会变。完整条款见[发布与版本政策](../release-policy.md#what-a-version-number-promises)。
+
+**参与贡献：** [贡献指南](../../CONTRIBUTING.md) · [行为准则](../../CODE_OF_CONDUCT.md) · [安全](../../SECURITY.md)。提问到 [Discussions](https://github.com/zhudaandzhuer/zhuda-laya-engine/discussions)，报告问题到 [Issues](https://github.com/zhudaandzhuer/zhuda-laya-engine/issues/new/choose)。
 
 由 [豬大 Zhuda](https://github.com/zhudaandzhuer) 维护。底层渲染与物理由 [LayaAir / Layabox](https://layaair.com/) 提供。本项目是独立分支，捐助用于支持豬大在这个仓库的开发工作。
 

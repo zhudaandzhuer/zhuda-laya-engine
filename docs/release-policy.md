@@ -5,6 +5,49 @@ The engine has one version source: the root [`package.json`](../package.json).
 artifacts must carry the same version. A Git tag and GitHub release are created
 for every public stable version.
 
+## What a version number promises
+
+This holds from 2.1.0 on. Before it the engine moved fast and did not promise it: 1.16.0 moved
+the legacy samples out of the main entry in a minor release, and 2.1.0 took the prefab library
+and its command out of the package in one.
+
+**The public surface** is what a game can reach without a path into the engine's sources:
+
+- the entries in `exports` of [`package.json`](../package.json) and everything their
+  declarations in `packages/types/` export;
+- the commands in `bin`, their documented options and their exit codes;
+- the fields of a game's `zhuda.config.json` and the markers in its `public/index.html`;
+- the tool names and input schemas of the MCP server;
+- the published browser SDK addresses and their hashes
+  ([`browser-sdk-releases.json`](browser-sdk-releases.json)).
+
+**What each kind of release may do to it:**
+
+| Release | May | May not |
+| --- | --- | --- |
+| Patch (2.1.x) | Fix a fault; make a check stricter where it was letting a fault through | Add or remove anything public |
+| Minor (2.x.0) | Add entries, exports, options, tools, routes; mark something as leaving | Remove or rename anything public, or change what a call does to a game that used it as documented |
+| Major (x.0.0) | Remove or change what an earlier minor marked as leaving | Remove something that no released minor marked |
+
+- Something that is leaving is marked for at least one minor release first: `@deprecated` in
+  its declaration, a line under "Leaving" in that release's [changelog](../CHANGELOG.md) section,
+  and what to use instead.
+- A Doctor or build check that starts refusing something it accepted is a change a game can
+  feel. In a minor it arrives as a warning; it becomes an error in the next minor at the
+  earliest, and the changelog says so.
+- A tag is never moved. A game that pins `#v2.1.0` gets those bytes for as long as GitHub
+  serves the repository.
+
+**What is not promised:** anything under `packages/core` reached by a deep import; the engine's
+own workbench (`src/`, `assets/`), its tests and scripts; the layout of `dist/`; pictures drawn
+bit for bit the same across releases (a rendering fix changes pixels, and the changelog says
+which); the reference games and the routes, which describe how something was built on the
+version they name; and the LayaAir runtime under `vendor/`, which stays 3.4.2 through the 2.x
+line.
+
+**How long a line gets fixes:** the latest minor of the current major. An older minor gets a
+fix only for a security problem ([`SECURITY.md`](../SECURITY.md)), and an older major gets none.
+
 ## Current stable release
 
 **v2.1.0** (2026-11-27) — the prefab library left this repository and this package for a

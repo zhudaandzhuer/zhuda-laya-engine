@@ -1,0 +1,23 @@
+name: A route or a capability is missing
+description: You wanted to build a kind of thing and found no route for it, or the engine lacked a piece.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you wanted to build
+      description: The kind of game, scene or tool, and where it has to run.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you looked at and what you did instead
+      description: The routes and guides you read (`list_routes`), and the workaround you used, if any.
+    validations:
+      required: true
+  - type: textarea
+    id: lack
+    attributes:
+      label: What the engine lacked
+      description: A public API, a tool, a check or a page. A failing small example is the best form.

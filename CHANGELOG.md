@@ -4,6 +4,25 @@ What each release added, newest first. The version source of truth is `package.j
 releases are on [GitHub](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases). The sections
 below 1.18.0 were moved here from the README as they were written at the time.
 
+## After 2.1.0 (not released)
+
+- **The reference games are playable in the browser**:
+  [zhudaandzhuer.github.io/zhuda-laya-engine](https://zhudaandzhuer.github.io/zhuda-laya-engine/).
+  `scripts/build-showcase.mjs` puts a gallery page and every game's web build in one folder; the
+  `pages.yml` workflow builds it from the commit and publishes it. The cards are in
+  `games/showcase.json`; a game without a card, a picture or a route stops the build
+  (`tests/showcase.test.mjs`). Nothing changes in the runtime or in the package.
+- **What a version number promises**, in the
+  [release policy](docs/release-policy.md#what-a-version-number-promises): what counts as the
+  public surface, what a patch, a minor and a major may do to it, and that something leaving is
+  marked for one minor release first. It holds from 2.1.0 on.
+- Pages for people who arrive from outside: [CONTRIBUTING.md](CONTRIBUTING.md),
+  [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), issue and pull request
+  templates. The README lists the three games published with the engine.
+  Record: [public-front-door](docs/plans/records/public-front-door/verification.md).
+- A route for models written as text with the forma CLI
+  ([model-from-forma](docs/routes/model-from-forma.md)).
+
 ## 2.1.0 (2026-11-27)
 
 - **The prefab library left this repository and this package.** It is a repository of its own,

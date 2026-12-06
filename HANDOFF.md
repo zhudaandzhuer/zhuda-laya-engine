@@ -1,8 +1,34 @@
 # Handoff: engine state and open work
 
-Last updated: 2026-12-04 (the section on the private review repository leaving the Mac; 2026-11-27: the 2.1.0 section; 2026-11-26: the 2.0.1 section, the section on the prefab library moving out, the section on other sessions' work, the audit-hardening section, the stage-on-a-page section, the watch-scripts-only section, the ui-test-probe section, the 2.0.0 section, with what came after it the same day, and the unification section; the rest is as of 2026-11-23). Read "State now", "Current priorities" and "Open
+Last updated: 2026-12-06 (the section on a front door for visitors; 2026-12-04: the section on the private review repository leaving the Mac; 2026-11-27: the 2.1.0 section; 2026-11-26: the 2.0.1 section, the section on the prefab library moving out, the section on other sessions' work, the audit-hardening section, the stage-on-a-page section, the watch-scripts-only section, the ui-test-probe section, the 2.0.0 section, with what came after it the same day, and the unification section; the rest is as of 2026-11-23). Read "State now", "Current priorities" and "Open
 work" first; "History" keeps what each round did, newest first, with its
 records. Check every ref again with `git log` before starting.
+
+## A front door for visitors (2026-12-06)
+
+The owner asked what the engine lacks "so that nobody says it has only just started", and said
+"可以，都上" to the list. What was missing was not capability but what a visitor sees.
+
+- **Done:** the nine reference games are playable at
+  <https://zhudaandzhuer.github.io/zhuda-laya-engine/> (`scripts/build-showcase.mjs`,
+  `games/showcase.json`, `games/showcase/*.jpg`, the `pages.yml` workflow; nothing built is
+  committed). The README opens with that link and lists the three games on itch.io built with
+  the engine. `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and pull request
+  templates. The [release policy](docs/release-policy.md#what-a-version-number-promises) now says
+  what a version number promises, from 2.1.0 on: **read it before the next release, it binds
+  what a minor may remove.** Repository settings: Pages on (workflow source), the home page
+  address, Discussions on, private vulnerability reporting on.
+- **Open, the owner's:** the npm package. `zhuda-laya-engine` is free on npm and
+  `npm pack --dry-run` gives 8.9 MB in 741 files, but this Mac is not logged in to npm
+  (`npm whoami` fails). After `npm login`: `npm publish --dry-run`, then `npm publish`, then add
+  the `npm install zhuda-laya-engine` line to "Start a game" in both READMEs and to
+  `docs/consumer-route.md`. The package builds on `prepare`, so publish from a clean checkout of
+  the tag.
+- **Open, the owner's:** whether to list the WeChat mini games in the README, and the posts that
+  bring visitors (the repository had 7 unique visitors in the 14 days before this).
+- Not checked: any phone. Records:
+  [task](docs/plans/records/public-front-door/task.md),
+  [verification](docs/plans/records/public-front-door/verification.md).
 
 ## The private review repository left the Mac (2026-12-04)
 
