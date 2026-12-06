@@ -27,6 +27,13 @@ npm install
 npm run verify
 ```
 
+From npm, with no checkout, the same starter pins a released version:
+
+```sh
+npx -p zhuda-laya-engine@2.1.0 zhuda-laya-init "$PWD/my-game" --engine 2.1.0
+cd my-game && npm install && npm run verify
+```
+
 When the CLI is installed from a package without a Git checkout, pass an exact
 version or commit-pinned Git specification:
 

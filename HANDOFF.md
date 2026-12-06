@@ -18,17 +18,19 @@ The owner asked what the engine lacks "so that nobody says it has only just star
   what a version number promises, from 2.1.0 on: **read it before the next release, it binds
   what a minor may remove.** Repository settings: Pages on (workflow source), the home page
   address, Discussions on, private vulnerability reporting on.
-- **Open:** the npm package. Published by the owner's hand on 2026-12-06 07:57 UTC
-  (`+ zhuda-laya-engine@2.1.0`, "being processed"), from a tarball built from a clean clone of
+- **Done, the npm package:** [`zhuda-laya-engine` 2.1.0](https://www.npmjs.com/package/zhuda-laya-engine),
+  published by the owner's hand on 2026-12-06 from a tarball built from a clean clone of
   `v2.1.0` with one change: the `bin` paths written without `./` (npm 11 calls the `./` form
   invalid and would drop every command from the registry's record; `package.json` on `main` has
-  the same change since). Five minutes later the registry still showed only `0.0.0-stage`,
-  "Temporary package placeholder for staged publishing ... submitted for review and is awaiting
-  a staged release". Whether that clears by itself or waits for the owner on npmjs.com was not
-  known when this was written. **Next:** when `npm view zhuda-laya-engine version` says 2.1.0,
-  install it into an empty project (17 commands in `node_modules/.bin`, the main entry imports;
-  the tarball passed both before publishing), then add the `npm install zhuda-laya-engine` line
-  to "Start a game" in both READMEs and to `docs/consumer-route.md`. Do not add it before.
+  the same change). npm held it as a staged release behind a placeholder `0.0.0-stage` until the
+  owner approved it on npmjs.com; the placeholder version is still listed, `latest` is 2.1.0.
+  Checked from the registry: the same shasum as the tarball (`ef3778e0…5856`), 17 commands
+  linked, the main entry imports, and
+  `npx -p zhuda-laya-engine@2.1.0 zhuda-laya-init "$PWD/my-game" --engine 2.1.0` gives a game
+  whose `npm run verify` passes. Both READMEs and `docs/consumer-route.md` give that line.
+  **A release from now on has one more step:** clone the tag, `npm ci`, `npm publish` (the
+  account needs its two-factor confirmation in a browser, so the owner runs it), then approve
+  the staged release on npmjs.com.
 - **Open, the owner's:** whether to list the WeChat mini games in the README, and the posts that
   bring visitors (the repository had 7 unique visitors in the 14 days before this).
 - Not checked: any phone. Records:

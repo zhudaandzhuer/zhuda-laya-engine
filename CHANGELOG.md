@@ -20,6 +20,11 @@ below 1.18.0 were moved here from the README as they were written at the time.
   [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), issue and pull request
   templates. The README lists the three games published with the engine.
   Record: [public-front-door](docs/plans/records/public-front-door/verification.md).
+- **The engine is on npm**: [`zhuda-laya-engine`](https://www.npmjs.com/package/zhuda-laya-engine)
+  2.1.0, built from the `v2.1.0` tag. A game can start with
+  `npx -p zhuda-laya-engine@2.1.0 zhuda-laya-init "$PWD/my-game" --engine 2.1.0`. The `bin` paths
+  in `package.json` lost their `./`: npm 11 calls that form invalid and would have dropped
+  every command from the registry's record.
 - A route for models written as text with the forma CLI
   ([model-from-forma](docs/routes/model-from-forma.md)).
 

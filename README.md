@@ -9,13 +9,20 @@ repository and are rebuilt and tested with the engine.
 
 **[▶ Play the nine reference games in your browser](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**: nothing to install, and each has a bot you can watch play it.
 
-[![Verify](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml) [![Release](https://img.shields.io/github/v/release/zhudaandzhuer/zhuda-laya-engine?color=f59e0b)](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases) [![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](https://nodejs.org/)
+[![Verify](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml) [![npm](https://img.shields.io/npm/v/zhuda-laya-engine?color=cb3837)](https://www.npmjs.com/package/zhuda-laya-engine) [![Release](https://img.shields.io/github/v/release/zhudaandzhuer/zhuda-laya-engine?color=f59e0b)](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases) [![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](https://nodejs.org/)
 
 <a href="#support-this-engine"><img src="docs/assets/sponsor-pass.svg" alt="Support Zhuda — fund the next frame. SOL and USDC on Solana." width="1280" /></a>
 
 ## Start a game
 
-Requires Node.js 24 or newer. A game lives in its own repository and pins the engine to a commit:
+Requires Node.js 24 or newer. From [npm](https://www.npmjs.com/package/zhuda-laya-engine), with nothing to clone:
+
+```sh
+npx -p zhuda-laya-engine@2.1.0 zhuda-laya-init "$PWD/my-game" --engine 2.1.0
+cd my-game && npm install && npm run verify
+```
+
+A game lives in its own repository and pins the engine: a released version from npm, as above, or a commit, from a checkout:
 
 ```sh
 git clone https://github.com/zhudaandzhuer/zhuda-laya-engine.git && cd zhuda-laya-engine && npm ci

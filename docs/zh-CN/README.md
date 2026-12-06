@@ -13,7 +13,14 @@
 
 ## 开始一个游戏
 
-需要 Node.js 24 或更新版本。游戏放在自己的仓库里，把引擎固定在某个提交：
+需要 Node.js 24 或更新版本。直接从 [npm](https://www.npmjs.com/package/zhuda-laya-engine) 开始，不用克隆仓库：
+
+```sh
+npx -p zhuda-laya-engine@2.1.0 zhuda-laya-init "$PWD/my-game" --engine 2.1.0
+cd my-game && npm install && npm run verify
+```
+
+游戏放在自己的仓库里，并固定引擎的版本：像上面那样固定 npm 上的发行版，或者从本仓库的检出固定在某个提交：
 
 ```sh
 git clone https://github.com/zhudaandzhuer/zhuda-laya-engine.git && cd zhuda-laya-engine && npm ci
