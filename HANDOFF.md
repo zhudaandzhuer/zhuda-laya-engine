@@ -31,6 +31,13 @@ The owner asked what the engine lacks "so that nobody says it has only just star
   **A release from now on has one more step:** clone the tag, `npm ci`, `npm publish` (the
   account needs its two-factor confirmation in a browser, so the owner runs it), then approve
   the staged release on npmjs.com.
+- **The README's first screen (later the same day):** a recording of five games' bots
+  (`games/showcase/play.gif`), a "Why this one" table whose numbers a test holds to the
+  repository, the sponsor card moved down to "Support this engine" (the owner was told; move it
+  back if asked). The repository's description and topics were rewritten.
+- **Open, the owner's:** the social preview picture (what a link to the repository shows when
+  pasted in a chat) can only be set by hand: Settings → Social preview. A 1280×640 card was made
+  and is on the owner's Mac (`work/github-intro/social-preview.png` of the Claude workstation).
 - **Open, the owner's:** whether to list the WeChat mini games in the README, and the posts that
   bring visitors (the repository had 7 unique visitors in the 14 days before this).
 - Not checked: any phone. Records:
