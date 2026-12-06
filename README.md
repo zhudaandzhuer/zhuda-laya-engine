@@ -2,16 +2,27 @@
 
 English · [简体中文](docs/zh-CN/README.md)
 
-**An agent-friendly game SDK and toolchain built on LayaAir 3.4.2.** Build 2D, 3D and Spine 4.2
-games with TypeScript, a command line and coding agents. Every way of building something on this
-engine is written down as a **route**, and the games those routes were written from live in this
-repository and are rebuilt and tested with the engine.
+**An open-source game engine made to be driven by coding agents.** You say what game you want; an agent builds it in TypeScript from the command line, on LayaAir 3.4.2, with no editor to click through. 2D, 3D and Spine 4.2; web, single-HTML and mini-game builds.
 
-**[▶ Play the nine reference games in your browser](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**: nothing to install, and each has a bot you can watch play it.
+[![Five of the reference games being played by their own bots](games/showcase/play.gif)](https://zhudaandzhuer.github.io/zhuda-laya-engine/)
+
+**[▶ Play the nine reference games in your browser](https://zhudaandzhuer.github.io/zhuda-laya-engine/)** · nothing to install · the picture above is their bots playing, recorded from that page
 
 [![Verify](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml) [![npm](https://img.shields.io/npm/v/zhuda-laya-engine?color=cb3837)](https://www.npmjs.com/package/zhuda-laya-engine) [![Release](https://img.shields.io/github/v/release/zhudaandzhuer/zhuda-laya-engine?color=f59e0b)](https://github.com/zhudaandzhuer/zhuda-laya-engine/releases) [![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](https://nodejs.org/)
 
-<a href="#support-this-engine"><img src="docs/assets/sponsor-pass.svg" alt="Support Zhuda — fund the next frame. SOL and USDC on Solana." width="1280" /></a>
+## Why this one
+
+An agent does not fail at a game because it cannot write code. It fails because it guesses an API, cannot see what it drew, and has nothing to tell it that it broke something. This engine is built around those three failures.
+
+| | What is here | Why it matters to an agent |
+| --- | --- | --- |
+| **Routes** | 61 pages in [`docs/routes/`](docs/routes/README.md), one per kind of thing, each written after building it: the values that worked, the pitfalls, what was not checked | It starts where the last builder stopped, not from a blank page |
+| **Reference games** | 9 games in [`games/`](games/README.md), 3D and 2D, rebuilt and tested on every engine change | Every genre route has running code beside it, and the engine cannot break them unnoticed |
+| **Guardrails** | A Doctor that names file and line, a typed public SDK, 35 [MCP tools](#connect-a-coding-agent) that answer before the agent guesses | A wrong call is refused with the right one, not found at run time |
+| **Eyes** | Scenes and films as data with previews back, isolated prefab renders, a probe that reads the stage and clicks controls by name | The agent checks its own picture and plays its own game |
+| **Evidence** | Over 1,000 tests and 97 browser checks (`npm run verify:<name>`), on Linux, macOS and Windows in the workflow | "It works" is a command and its output, and every guide says what was not measured |
+
+Three small games made this way are [published](#built-with-this-engine). The engine is one maintainer and many agent sessions, a month old at 2.1.0: it is young, and it says so wherever something has not been run on a device.
 
 ## Start a game
 
@@ -255,7 +266,9 @@ Reports, questions, routes and code are welcome, in English or Chinese: [how to 
 
 Help an independent developer keep building open-source game tools. Your support goes toward engine work, documentation and testing on real devices.
 
-**SOL / USDC · Network: Solana** — scan the card at the top of this page or copy this wallet address:
+<a href="docs/SUPPORT.md"><img src="docs/assets/sponsor-pass.svg" alt="Support Zhuda — fund the next frame. SOL and USDC on Solana." width="1280" /></a>
+
+**SOL / USDC · Network: Solana** — scan the card above or copy this wallet address:
 
 ```text
 E4ZEhFCYy4b5pYXJUbMC9KjRitkypyqtZvpSRerLWHCb

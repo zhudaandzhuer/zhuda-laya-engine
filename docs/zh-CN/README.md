@@ -2,14 +2,27 @@
 
 [English](../../README.md) · 简体中文
 
-**基于 LayaAir 3.4.2，为 AI 编程代理打造的游戏 SDK 与工具链。** 使用 TypeScript、CLI 和编程代理开发 2D、3D 与 Spine 4.2 游戏。这个分支在上游引擎基础上增加模块依赖排序、组件注册、公开 SDK 类型、视觉移植检查和 MCP 服务；已提供的工作流可以脱离 LayaAir IDE 执行。
-在这个引擎上做每一种东西的做法都写成一份**路线**；写出这些路线的游戏就放在本仓库里，随引擎一起重建、一起测试。
+**为 AI 编程代理而做的开源游戏引擎。** 你说想做什么游戏，代理用 TypeScript 和命令行把它做出来，底层是 LayaAir 3.4.2，全程不需要打开编辑器。支持 2D、3D 与 Spine 4.2；可出网页版、单一 HTML 和小游戏包。
 
-**[▶ 在浏览器里直接玩九款参考游戏](https://zhudaandzhuer.github.io/zhuda-laya-engine/)**：不用安装，每款都能看机器人自己玩。
+[![五款参考游戏由各自的机器人在玩](../../games/showcase/play.gif)](https://zhudaandzhuer.github.io/zhuda-laya-engine/)
 
-[![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](../../LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](../../package.json)
+**[▶ 在浏览器里直接玩九款参考游戏](https://zhudaandzhuer.github.io/zhuda-laya-engine/)** · 不用安装 · 上面这张图就是从那一页录下来的机器人实玩
 
-<a href="#支持这个引擎"><img src="../assets/sponsor-pass.svg" alt="支持豬大：让下一帧继续。通过 Solana 网络捐助 SOL 或 USDC。" width="1280" /></a>
+[![Verify](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/zhudaandzhuer/zhuda-laya-engine/actions/workflows/verify.yml) [![npm](https://img.shields.io/npm/v/zhuda-laya-engine?color=cb3837)](https://www.npmjs.com/package/zhuda-laya-engine) [![LayaAir 3.4.2](https://img.shields.io/badge/LayaAir-3.4.2-0ea5e9)](https://github.com/layabox/LayaAir) [![MIT](https://img.shields.io/badge/license-MIT-4ade80)](../../LICENSE) [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-6cc24a)](../../package.json)
+
+## 为什么是它
+
+代理做不好游戏，不是因为不会写代码，而是因为它会猜 API、看不见自己画了什么、弄坏了东西也没人告诉它。这个引擎就是围绕这三件事做的。
+
+| | 这里有什么 | 对代理的意义 |
+| --- | --- | --- |
+| **路线** | [`docs/routes/`](../routes/README.md) 里 61 份，每类东西一份，都是做完之后写的：用过的数值、踩过的坑、哪些没检查 | 从上一个人停下的地方开始，而不是从白纸开始 |
+| **参考游戏** | [`games/`](../../games/README.md) 里 9 款，3D 和 2D 都有，引擎每次改动都重建、重测 | 每条类型路线旁边都有能跑的代码，引擎不可能悄悄弄坏它们 |
+| **护栏** | 指到文件和行号的 Doctor、有类型的公开 SDK、35 个 MCP 工具，在代理乱猜之前先回答 | 写错的调用当场被拒绝并给出正确写法，而不是运行时才发现 |
+| **眼睛** | 场景和影片写成数据并返回预览、单独渲染的 Prefab、能读舞台并按名字点控件的探针 | 代理自己检查画面、自己玩自己做的游戏 |
+| **证据** | 一千多项测试和 97 项浏览器检查（`npm run verify:<name>`），工作流在 Linux、macOS、Windows 上都跑 | “能用”是一条命令和它的输出；每份指南都写明哪些没有测过 |
+
+用这套做法做出来的三款小游戏已经[公开发布](#用这个引擎做的游戏)。这个引擎由一位维护者和许多次代理会话完成，到 2.1.0 时才一个月：它还年轻，凡是没在真机上跑过的地方都会直说。
 
 ## 开始一个游戏
 
@@ -135,7 +148,9 @@ scripts/、tests/        浏览器检查（npm run verify:<name>）与 Node 测�
 
 帮助独立开发者持续制作开源游戏工具。你的支持将用于引擎开发、文档完善，以及真实手机上的兼容性与性能测试。
 
-**SOL / USDC · 网络：Solana** — 扫描页面顶部的二维码，或复制下面的钱包地址：
+<a href="../SUPPORT.md"><img src="../assets/sponsor-pass.svg" alt="支持豬大：让下一帧继续。通过 Solana 网络捐助 SOL 或 USDC。" width="1280" /></a>
+
+**SOL / USDC · 网络：Solana** — 扫描上面的二维码，或复制下面的钱包地址：
 
 ```text
 E4ZEhFCYy4b5pYXJUbMC9KjRitkypyqtZvpSRerLWHCb

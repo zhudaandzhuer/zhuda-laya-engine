@@ -12,6 +12,11 @@ below 1.18.0 were moved here from the README as they were written at the time.
   `pages.yml` workflow builds it from the commit and publishes it. The cards are in
   `games/showcase.json`; a game without a card, a picture or a route stops the build
   (`tests/showcase.test.mjs`). Nothing changes in the runtime or in the package.
+- The README opens with a recording of five reference games played by their bots
+  (`games/showcase/play.gif`, taken from the public page) and a section on why the engine is
+  built the way it is. The numbers it gives (routes, games, MCP tools, browser checks) are held
+  to the repository by `tests/showcase.test.mjs`. The sponsor card moved from the top of the
+  page to "Support this engine".
 - **What a version number promises**, in the
   [release policy](docs/release-policy.md#what-a-version-number-promises): what counts as the
   public surface, what a patch, a minor and a major may do to it, and that something leaving is

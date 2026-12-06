@@ -66,7 +66,9 @@ node scripts/serve.mjs dist/showcase 8893
 A new game needs an entry in [`showcase.json`](showcase.json) (kind, one line on how to play in
 English and Chinese, its route, and the address query of its bot or of a sample save) and a
 picture at `games/showcase/<game>.jpg` (800 px wide, or 640 px high for a portrait game,
-taken while the game is being played). The script stops when either is missing, and
+taken while the game is being played). `games/showcase/play.gif` is the recording at the top of the
+repository's README: 48 frames of five games at the public address with their bots playing, eight
+a second, put side by side with `ffmpeg`; it is not part of the page. The script stops when either is missing, and
 `tests/showcase.test.mjs` says so before the workflow does.
 
 ## Record a run
