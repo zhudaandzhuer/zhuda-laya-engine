@@ -33,7 +33,15 @@ Date: 2026-12-06
 
 ## Results after the push
 
-Filled in by the commit after this one, when the workflows had run.
+On `a49db3b`, the commit that added this file:
+
+| Check | Exact command or procedure | Result |
+| --- | --- | --- |
+| Build, types, declarations, Doctor, tests | `npm run verify` with this file in place | PASS: 1094 tests, 0 fail (the run before this file existed failed one, the changelog's link to this page) |
+| The verify workflow | run 47620988513 | PASS: `verify`, `games`, `library`, `browser`, `macos`, `windows` |
+| The Pages workflow | run 47620988534 | PASS: `build`, `deploy` |
+| The public address answers | `curl` of `https://zhudaandzhuer.github.io/zhuda-laya-engine/`, of `play/<game>/` for the nine games and of one picture | PASS: 200 for all eleven |
+| The page and every game at the public address | Playwright driving Google Chrome 158 headless on the graphics card, 1280×720: the page, then each game with its card's bot or sample-save query, waiting for `window.__GAME__.ready` | PASS: nine cards and nine pictures drawn; nine of nine games ready in 1.1 to 6.3 s (the two largest: zhuda-hunt 4.5 s, zhuda-guard 6.3 s), no page error, no console error, no failed request; a picture of zhuda-hunt six seconds in shows the hunt under way |
 
 ## Lifecycle and failure cases
 

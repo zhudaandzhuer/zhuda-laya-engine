@@ -1,6 +1,6 @@
 # Agent task: public-front-door
 
-Status: In progress (the page and the documents are done; the npm package waits for the owner's login)  
+Status: Done within scope (desktop Chrome; no phone); the npm package waits for the owner's login  
 Owner: the session on the owner's Mac  
 Last reviewed: 2026-12-06
 
