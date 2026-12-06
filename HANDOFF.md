@@ -18,12 +18,17 @@ The owner asked what the engine lacks "so that nobody says it has only just star
   what a version number promises, from 2.1.0 on: **read it before the next release, it binds
   what a minor may remove.** Repository settings: Pages on (workflow source), the home page
   address, Discussions on, private vulnerability reporting on.
-- **Open, the owner's:** the npm package. `zhuda-laya-engine` is free on npm and
-  `npm pack --dry-run` gives 8.9 MB in 741 files, but this Mac is not logged in to npm
-  (`npm whoami` fails). After `npm login`: `npm publish --dry-run`, then `npm publish`, then add
-  the `npm install zhuda-laya-engine` line to "Start a game" in both READMEs and to
-  `docs/consumer-route.md`. The package builds on `prepare`, so publish from a clean checkout of
-  the tag.
+- **Open, the owner's:** the npm package. The owner logged in as `zhudaandzhuer` on 2026-12-06
+  and said to publish; the registry refused (403: the account has no two-factor authentication,
+  which npm requires for publishing). The tarball is ready and was installed into an empty
+  project (17 commands linked, the main entry imports): built from a clean clone of `v2.1.0`,
+  with one change, the `bin` paths written without `./` (npm 11 calls the `./` form invalid and
+  would drop every command from the registry's record; `package.json` on `main` has the same
+  change since). After the owner turns two-factor authentication on at npmjs.com:
+  `npm publish <the tarball> --otp=<code>`, then add the `npm install zhuda-laya-engine` line
+  to "Start a game" in both READMEs and to `docs/consumer-route.md`. The tarball is on the
+  owner's Mac only (`work/npm-release/` of the Claude workstation, shasum `ef3778e0…5856`); to
+  make it again: clone the tag, `npm ci`, `npm pkg fix`, `npm pack --ignore-scripts`.
 - **Open, the owner's:** whether to list the WeChat mini games in the README, and the posts that
   bring visitors (the repository had 7 unique visitors in the 14 days before this).
 - Not checked: any phone. Records:
