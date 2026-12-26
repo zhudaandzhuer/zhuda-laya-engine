@@ -118,9 +118,10 @@ async function load(width, height, dpr = 1, agent = true) {
 async function measure(label, agent, pixels = false) {
   const m = await browser.evaluate(`(()=>{
   const rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
-  const body=document.body,main=document.querySelector('.layout'),panel=document.querySelector('.stage-panel');
-  const buttons=[...document.querySelectorAll('.top button')].map(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{id:e.id,...rect(e),hit:hit===e||e.contains(hit)}});
-  return{viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},body:{...rect(body),scrollWidth:body.scrollWidth},header:rect(document.querySelector('.top')),title:rect(document.querySelector('.top h1')),main:{...rect(main),clientWidth:main.clientWidth,clientHeight:main.clientHeight,scrollWidth:main.scrollWidth,scrollHeight:main.scrollHeight},panel:rect(panel),canvas:rect(document.querySelector('#stage canvas')),buttons,panels:[...main.children].filter(e=>getComputedStyle(e).display!=='none').map(e=>({class:e.className,...rect(e)})),error:document.querySelector('#error').textContent};
+  const body=document.body,main=document.querySelector('.stage-panel'),panel=main,html=document.documentElement;
+  window.scrollTo(0,9999);body.scrollTop=9999;
+  const buttons=[...document.querySelectorAll('.top button')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return{id:e.id,...rect(e),hit:hit===e||e.contains(hit)}});
+  return{viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},body:{...rect(body),scrollWidth:body.scrollWidth,scrollHeight:body.scrollHeight,clientWidth:body.clientWidth,clientHeight:body.clientHeight,scrollTop:body.scrollTop},page:{scrollWidth:html.scrollWidth,scrollHeight:html.scrollHeight,scrollY:window.scrollY,scrollX:window.scrollX,overflow:getComputedStyle(html).overflow,bodyOverflow:getComputedStyle(body).overflow},header:rect(document.querySelector('.top')),title:rect(document.querySelector('.top h1')),main:{...rect(main),clientWidth:main.clientWidth,clientHeight:main.clientHeight,scrollWidth:main.scrollWidth,scrollHeight:main.scrollHeight},panel:rect(panel),canvas:rect(document.querySelector('#stage canvas')),buttons,panels:[...document.querySelectorAll('.float')].filter(e=>getComputedStyle(e).display!=='none').map(e=>({class:e.className,id:e.id,...rect(e)})),error:document.querySelector('#error').textContent};
  })()`);
   report.checks.push({ label, ...m });
   const within = (r, b, name) => {
@@ -130,10 +131,17 @@ async function measure(label, agent, pixels = false) {
     );
   };
   assert.equal(m.error, '', label);
-  assert.ok(m.body.scrollWidth <= m.body.width + 1, `${label}: body horizontal overflow`);
-  assert.ok(
-    m.main.scrollWidth <= m.main.clientWidth + 1,
-    `${label}: workspace horizontal overflow`,
+  // One screen: neither html nor body can scroll, in either direction, whatever the page holds.
+  assert.equal(m.page.overflow, 'hidden', `${label}: html overflow`);
+  assert.equal(m.page.bodyOverflow, 'hidden', `${label}: body overflow`);
+  assert.ok(m.page.scrollWidth <= m.viewport.width, `${label}: html horizontal overflow`);
+  assert.ok(m.page.scrollHeight <= m.viewport.height, `${label}: html vertical overflow`);
+  assert.ok(m.body.scrollWidth <= m.body.clientWidth, `${label}: body horizontal overflow`);
+  assert.ok(m.body.scrollHeight <= m.body.clientHeight, `${label}: body vertical overflow`);
+  assert.deepEqual(
+    [m.page.scrollX, m.page.scrollY, m.body.scrollTop],
+    [0, 0, 0],
+    `${label}: the page did not scroll when asked to`,
   );
   within(m.title, m.body, 'title');
   for (const button of m.buttons) {
@@ -144,7 +152,13 @@ async function measure(label, agent, pixels = false) {
     );
     assert.equal(button.hit, true, `${label}: ${button.id} hit target`);
   }
-  for (const p of m.panels) within(p, m.body, 'panel');
+  for (const p of m.panels) {
+    within(p, m.body, 'panel');
+    assert.ok(
+      p.y >= -1 && p.bottom <= m.viewport.height + 1,
+      `${label}: floating ${p.id || p.class} inside the viewport`,
+    );
+  }
   within(m.canvas, m.panel, 'canvas');
   assert.ok(
     m.canvas.y >= m.panel.y - 1 && m.canvas.bottom <= m.panel.bottom + 1,
@@ -155,18 +169,14 @@ async function measure(label, agent, pixels = false) {
       m.canvas.y >= m.header.bottom - 1 && m.canvas.bottom <= m.viewport.height + 1,
       `${label}: whole canvas visible`,
     );
+    // Agent View gives the canvas everything under the bar: it is as large as that area allows.
+    const freeWidth = m.body.width - 16 - 2,
+      freeHeight = m.body.bottom - 8 - (m.header.bottom + 8) - 2;
+    const expected = Math.min(1, freeWidth / 800, freeHeight / 1000);
     assert.ok(
-      Math.abs(
-        m.panel.height -
-          (m.main.clientHeight -
-            parseFloat(
-              await browser.evaluate(
-                `getComputedStyle(document.querySelector('.layout')).paddingTop`,
-              ),
-            ) *
-              2),
-      ) < 3,
-      `${label}: Agent View uses full remaining row`,
+      Math.abs(m.canvas.width - 800 * expected) < 3 &&
+        Math.abs(m.canvas.height - 1000 * expected) < 3,
+      `${label}: Agent View uses the full remaining area ${JSON.stringify(m.canvas)} vs ${expected}`,
     );
   }
   if (pixels) {
@@ -192,6 +202,95 @@ async function measure(label, agent, pixels = false) {
     );
   }
   return m;
+}
+// Both floating panels fold to an edge tab and unfold again; the canvas takes the room they leave, and
+// what is inside a panel is reached by scrolling the panel, never the page.
+async function panels(label) {
+  const state = () =>
+    browser.evaluate(
+      `(()=>{const shown=id=>getComputedStyle(document.getElementById(id)).display!=='none',r=id=>{const b=document.getElementById(id).getBoundingClientRect();return{x:b.x,y:b.y,right:b.right,bottom:b.bottom,width:b.width,height:b.height}};return{left:shown('left-panel'),right:shown('right-panel'),leftTab:shown('left-unfold'),rightTab:shown('right-unfold'),leftRect:r('left-panel'),rightRect:r('right-panel'),canvas:r('stage-shell'),width:document.body.clientWidth,height:document.body.clientHeight}})()`,
+    );
+  const fold = async (side, folded) => {
+    const now = await state();
+    if (now[side] === !folded) return;
+    await click(`${side}-${folded ? 'fold' : 'unfold'}`);
+    await settle();
+  };
+  await fold('left', true);
+  await fold('right', true);
+  const closed = await state();
+  assert.deepEqual(
+    [closed.left, closed.right, closed.leftTab, closed.rightTab],
+    [false, false, true, true],
+    `${label}: both panels folded to their edge tabs`,
+  );
+  await measure(`${label} panels folded`, false);
+  await fold('left', false);
+  if (closed.width < 720) {
+    // A narrow page has room for the canvas and one panel: opening one folds the other.
+    const left = await state();
+    assert.deepEqual(
+      [left.left, left.right, left.leftTab, left.rightTab],
+      [true, false, false, true],
+      `${label}: left panel open alone`,
+    );
+    await fold('right', false);
+    const right = await state();
+    assert.deepEqual(
+      [right.left, right.right, right.leftTab, right.rightTab],
+      [false, true, true, false],
+      `${label}: opening the right panel folded the left one`,
+    );
+    for (const rect of [left.leftRect, right.rightRect])
+      assert.ok(
+        rect.x >= -1 &&
+          rect.right <= closed.width + 1 &&
+          rect.y >= -1 &&
+          rect.bottom <= closed.height + 1,
+        `${label}: an open panel stays inside the page ${JSON.stringify(rect)}`,
+      );
+    await measure(`${label} right panel open`, false);
+    await fold('left', false);
+  } else {
+    await fold('right', false);
+    const open = await state();
+    assert.deepEqual(
+      [open.left, open.right, open.leftTab, open.rightTab],
+      [true, true, false, false],
+      `${label}: both panels unfolded`,
+    );
+    for (const rect of [open.leftRect, open.rightRect])
+      assert.ok(
+        rect.x >= -1 &&
+          rect.right <= open.width + 1 &&
+          rect.y >= -1 &&
+          rect.bottom <= open.height + 1,
+        `${label}: an open panel stays inside the page ${JSON.stringify(rect)}`,
+      );
+    // With room for all three, the canvas sits between the panels instead of under them, and folding
+    // them gives it more room.
+    if (open.rightRect.x - open.leftRect.right >= 176) {
+      assert.ok(
+        open.canvas.x >= open.leftRect.right - 1 && open.canvas.right <= open.rightRect.x + 1,
+        `${label}: canvas between the open panels ${JSON.stringify(open)}`,
+      );
+      assert.ok(
+        closed.canvas.width >= open.canvas.width - 1,
+        `${label}: folding the panels never shrinks the canvas`,
+      );
+    }
+  }
+  const reachable = await browser.evaluate(
+    `(()=>{const row=document.querySelector('#asset-tree .asset-row');if(!row)return 'no asset rows';row.scrollIntoView({block:'center'});const a=row.getBoundingClientRect(),hit=document.elementFromPoint(a.x+a.width/2,a.y+a.height/2);return (hit===row||row.contains(hit))&&window.scrollY===0&&document.body.scrollTop===0})()`,
+  );
+  assert.equal(
+    reachable,
+    true,
+    `${label}: Assets reachable inside the left panel without page scroll`,
+  );
+  await measure(`${label} panels open`, false);
+  await fold('left', true);
+  await fold('right', true);
 }
 async function playClick(label) {
   await click('play');
@@ -242,12 +341,7 @@ try {
     await click('agent-view');
     await settle();
     await measure(`${width} Editor`, false);
-    await browser.evaluate(`document.querySelector('.asset-panel').scrollIntoView({block:'end'})`);
-    await settle();
-    const reachable = await browser.evaluate(
-      `(()=>{const a=document.querySelector('.asset-panel').getBoundingClientRect(),m=document.querySelector('.layout').getBoundingClientRect();return a.top<m.bottom&&a.bottom>m.top})()`,
-    );
-    assert.equal(reachable, true, 'Assets reachable by vertical scrolling');
+    await panels(`${width}x${height}`);
   }
   await load(1440, 900, 2, true);
   // Host/container changes can occur without a window resize in an embedded pane.

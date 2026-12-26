@@ -1,8 +1,26 @@
 # Handoff: engine state and open work
 
-Last updated: 2026-12-06 (the section on a front door for visitors; 2026-12-04: the section on the private review repository leaving the Mac; 2026-11-27: the 2.1.0 section; 2026-11-26: the 2.0.1 section, the section on the prefab library moving out, the section on other sessions' work, the audit-hardening section, the stage-on-a-page section, the watch-scripts-only section, the ui-test-probe section, the 2.0.0 section, with what came after it the same day, and the unification section; the rest is as of 2026-11-23). Read "State now", "Current priorities" and "Open
+Last updated: 2026-12-27 (the section on the Prefab workbench; 2026-12-06: the section on a front door for visitors; 2026-12-04: the section on the private review repository leaving the Mac; 2026-11-27: the 2.1.0 section; 2026-11-26: the 2.0.1 section, the section on the prefab library moving out, the section on other sessions' work, the audit-hardening section, the stage-on-a-page section, the watch-scripts-only section, the ui-test-probe section, the 2.0.0 section, with what came after it the same day, and the unification section; the rest is as of 2026-11-23). Read "State now", "Current priorities" and "Open
 work" first; "History" keeps what each round did, newest first, with its
 records. Check every ref again with `git log` before starting.
+
+## The Prefab editor as a workbench (2026-12-27)
+
+The owner asked on 2026-12-23 for the Prefab editor to open any project, and on 2026-12-27 for
+it to go to `main`.
+
+- **Done:** `zhuda-prefab-editor` starts with nothing, a directory or one `.lh` / `.ls`; the
+  page opens more by a typed path, a drop or the system's window, and edits the real files
+  (never a copy). One screen that never scrolls, with floating panels that fold; the Hierarchy
+  adds, copies, moves and deletes nodes; Assets adds a picture or nests a Prefab; a row's
+  right-click menu changes the workspace. Guide: [docs/prefab-editor.md](docs/prefab-editor.md).
+  Record: [prefab-workbench](docs/plans/records/prefab-workbench/verification.md).
+- **Checked:** `npm run verify:prefab-editor-workbench` (39), `-responsive` (56),
+  `verify:prefab-editor` (174), `-play`, `tests/prefab-editor-workspace.test.mjs`, on desktop
+  Chrome on Windows only.
+- **Open:** not released (it is under "After 2.1.0" in the changelog); no phone and no other
+  browser engine; `npm run verify:library` could not run on the machine it was made on (links
+  need a privilege); drag to re-parent and multi-select are not built.
 
 ## A front door for visitors (2026-12-06)
 
@@ -171,11 +189,11 @@ Three pieces had been left uncommitted here by other sessions the same day. The 
 "火才人 教學模組那個，你直接幫我處理". Each was checked and committed as its own commit;
 nothing of them was rewritten.
 
-| Commit | What | Checked |
-| --- | --- | --- |
+| Commit     | What                                                                                     | Checked                                                                                                                              |
+| ---------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `8d96535f` | `systems/tutorial`, `2d/tutorial-coach`, their test, the catalog rows, the viewer preset | its tests 3 of 3; `verify:prefabs` (library 209 of 209, both viewers); neither module touches `document`, `window` or `localStorage` |
-| `a1edb4e7` | routes `onboarding-tutorial-2d` and `aqua-freeze-2d-minigame`, their rows in the index | `tests/implementation-routes.test.mjs` 7 of 7 |
-| `32b2811d` | `prefabs/3d/stickman`: `STICKMAN_STYLE=plush` and `fuzzy`, the viewer's `?model=` | the default build is `assets/stickman.glb` byte for byte; both styles build; a style with no `STICKMAN_OUT` is refused |
+| `a1edb4e7` | routes `onboarding-tutorial-2d` and `aqua-freeze-2d-minigame`, their rows in the index   | `tests/implementation-routes.test.mjs` 7 of 7                                                                                        |
+| `32b2811d` | `prefabs/3d/stickman`: `STICKMAN_STYLE=plush` and `fuzzy`, the viewer's `?model=`        | the default build is `assets/stickman.glb` byte for byte; both styles build; a style with no `STICKMAN_OUT` is refused               |
 
 Not checked: the two tutorial modules were not read line by line, and no picture of either
 stickman look was taken here (the session that made them recorded its own). The worktree is
@@ -541,9 +559,9 @@ branch deleted earlier that day.
 
 **Open, in the order it matters.**
 
-1. *What the measures do not see* (found, not fixed; nothing under
+1. _What the measures do not see_ (found, not fixed; nothing under
    `games/tools/characters/` was changed):
-   - *Fixed on 2026-11-26 (cloud session):* the dark patches and the dark band at
+   - _Fixed on 2026-11-26 (cloud session):_ the dark patches and the dark band at
      every opening. The band was painted by distance to the zone's boundary in
      space, which is not distance to the garment's rim: a zone that merely
      encloses a limb runs close to the cloth there (the seat of trousers, a
@@ -551,7 +569,7 @@ branch deleted earlier that day.
      closes a hem from below is dark. The shapes are the same to the byte
      (`wardrobe.json` and `masks.json` did not change), so the three reports
      stand. [B1](local-results/B1/notes.md).
-   - *Found on the way, not fixed:* in a stride, triangular teeth hang below a
+   - _Found on the way, not fixed:_ in a stride, triangular teeth hang below a
      hem. They are the face that closes the hem: its inner edge is on the leg
      and goes down with it while the rim stays with the hips. They used to be
      dark, which is what read as torn edges. Two ways out, neither tried: a
@@ -559,7 +577,7 @@ branch deleted earlier that day.
      closing face with one side, with the pixel measure taught to cull as the
      graphics card does. Straps and sleeve ends also show the cut's thickness
      as a ledge.
-   - *Tried and not kept:* putting every vertex within a centimetre of a cut
+   - _Tried and not kept:_ putting every vertex within a centimetre of a cut
      back on the cut. Hems came out straight at rest, the surface measure
      passed, and the pixel measure found slivers seen through on five parts
      (up to 2.4 cm², limit 1): the faces at the corner turn over when their
@@ -574,17 +592,17 @@ branch deleted earlier that day.
    - The kit's tee is a median 1.1 to 2.0 cm from a simulated one in the clips
      a game plays, up to 12 cm at the hem; the skirt's simulation is not clean.
      [D3](local-results/D3/notes.md).
-2. *CI has never run on this line.* The workflow runs on `main`, pull requests
+2. _CI has never run on this line._ The workflow runs on `main`, pull requests
    and by hand; by hand needs the workflow on the default branch, so not while
    the old branch is the default.
-3. *Needs the phones* (both were unreachable on 2026-11-26): the phone half of
+3. _Needs the phones_ (both were unreachable on 2026-11-26): the phone half of
    C1, C2, WebGPU on the iPhone. The vivo needs wireless debugging on; the
    iPhone unlocked and awake on the same network.
-4. *Needs a person*: B1's questions (the pictures are there), B2, B3, D2, E6.
-5. *Needs the owner's word*: G1 to G7; installing a MakeHuman add-on into the
+4. _Needs a person_: B1's questions (the pictures are there), B2, B3, D2, E6.
+5. _Needs the owner's word_: G1 to G7; installing a MakeHuman add-on into the
    owner's Blender (D4); a real character sheet (F2), which does not match the
    model in the repository; F3; which generated pictures to make (F1).
-6. *Not started*: D5, E3, E4, E5. A canvas and a woven-bamboo texture were not
+6. _Not started_: D5, E3, E4, E5. A canvas and a woven-bamboo texture were not
    found (E1).
 7. One test, `tests/browser-process.test.mjs` "a browser that does not answer
    is ended by force", failed once while the machine was busy and passes alone;

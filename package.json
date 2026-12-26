@@ -138,6 +138,7 @@
     "verify:prefab-editor-responsive": "node scripts/verify-prefab-editor-responsive.mjs",
     "verify:prefab-editor-play": "node scripts/verify-prefab-editor-play.mjs",
     "verify:prefab-editor": "node scripts/verify-prefab-editor-browser.mjs",
+    "verify:prefab-editor-workbench": "node scripts/verify-prefab-editor-workbench.mjs",
     "verify:webgpu": "node scripts/verify-webgpu.mjs",
     "verify:webgpu-consumer": "node scripts/verify-webgpu-consumer.mjs",
     "verify:webgpu-churn": "node scripts/verify-webgpu-churn.mjs",

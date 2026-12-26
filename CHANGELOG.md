@@ -6,6 +6,27 @@ below 1.18.0 were moved here from the README as they were written at the time.
 
 ## After 2.1.0 (not released)
 
+- **The Prefab editor is a workbench for any directory.** `zhuda-prefab-editor` starts with
+  nothing, with a directory or with one `.lh` / `.ls`, and the page opens more the same three
+  ways: a typed or pasted path, a drop on the window, or the system's folder / file window. A
+  directory is the workspace as it is; a single file finds its project. Nothing is imported or
+  copied: a dropped item is located on disk by its content, the tree lists the real directory and
+  Save writes the file that was opened (its `.bak` beside it is the only other file). The page is
+  exactly one screen and never scrolls: the canvas is the page, and the bar, the left panel
+  (Hierarchy, Assets) and the right panel (Inspector) float over it and fold to an edge tab.
+  Pictures are found wherever a project keeps them, nested Prefab references are drawn in place
+  and open their own file, and a file outside the editor's write contract opens read-only. The
+  `--project` / `--prefab` command line and the `?prefab=` address keep working.
+  The Hierarchy also changes the tree: add a `Sprite` / `Image` / `Text` / `Box` under the
+  selection, copy (`Ctrl-D`), move up and down, delete (`Delete`), each one Undo step. `＋` in
+  Assets adds a picture as an `Image` (the source gets the logical id that leads back to that
+  file) or nests another Prefab by the uuid of its `.meta`; an `Image` has a Skin field. All of it
+  stays in memory until Save, and a save still changes only the edited file and its `.bak`.
+  A row of Assets has a right-click menu; making a folder the workspace is an item of it, not a
+  double click.
+  Checks: `npm run verify:prefab-editor-workbench`, `tests/prefab-editor-workspace.test.mjs`.
+  Guide: [Web Static Asset Editor](docs/prefab-editor.md). Record:
+  [prefab-workbench](docs/plans/records/prefab-workbench/verification.md).
 - **The reference games are playable in the browser**:
   [zhudaandzhuer.github.io/zhuda-laya-engine](https://zhudaandzhuer.github.io/zhuda-laya-engine/).
   `scripts/build-showcase.mjs` puts a gallery page and every game's web build in one folder; the

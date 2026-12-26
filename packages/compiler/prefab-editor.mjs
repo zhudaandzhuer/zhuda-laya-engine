@@ -6,14 +6,13 @@ import { createModelEditorServer, parseModelEditorArgs } from './model-editor.mj
 if (
   cliMain(
     import.meta.url,
-    'Usage: zhuda-prefab-editor --project DIRECTORY --prefab assets/FILE.lh [--port PORT] [--preview-controller MODULE] [--allow-remote]',
+    'Usage: zhuda-prefab-editor [DIRECTORY | FILE.lh | FILE.ls] [--project DIRECTORY --prefab assets/FILE.lh] [--port PORT] [--preview-controller MODULE] [--allow-remote]',
   )
 )
   try {
-    const requested =
-      process.argv[process.argv.indexOf('--prefab') + 1] ||
-      process.argv[process.argv.indexOf('--asset') + 1] ||
-      '';
+    const named = (flag) =>
+      process.argv.includes(flag) ? process.argv[process.argv.indexOf(flag) + 1] : '';
+    const requested = named('--prefab') || named('--asset') || '';
     const model = /\.(?:glb|gltf)$/i.test(requested);
     const args = model ? parseModelEditorArgs() : parsePrefabEditorArgs();
     const editor = model
@@ -30,7 +29,11 @@ if (
       console.warn(
         '[Zhuda Asset Editor] --allow-remote: anyone holding this URL can reach the project. Do not share it.',
       );
-    console.log(`[Zhuda Asset Editor] editing ${args.prefab || args.asset}`);
+    console.log(
+      args.prefab || args.asset
+        ? `[Zhuda Asset Editor] editing ${args.prefab || args.asset}`
+        : `[Zhuda Asset Editor] ${editor.projectRoot ? `workspace ${editor.projectRoot}` : 'no workspace yet: drop a directory or a .lh / .ls on the page, or type its path'}`,
+    );
     const stop = async () => {
       await editor.close();
       process.exit(0);

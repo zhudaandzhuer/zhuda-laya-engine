@@ -20,7 +20,7 @@ An agent does not fail at a game because it cannot write code. It fails because 
 | **Reference games** | 9 games in [`games/`](games/README.md), 3D and 2D, rebuilt and tested on every engine change | Every genre route has running code beside it, and the engine cannot break them unnoticed |
 | **Guardrails** | A Doctor that names file and line, a typed public SDK, 35 [MCP tools](#connect-a-coding-agent) that answer before the agent guesses | A wrong call is refused with the right one, not found at run time |
 | **Eyes** | Scenes and films as data with previews back, isolated prefab renders, a probe that reads the stage and clicks controls by name | The agent checks its own picture and plays its own game |
-| **Evidence** | Over 1,000 tests and 97 browser checks (`npm run verify:<name>`), on Linux, macOS and Windows in the workflow | "It works" is a command and its output, and every guide says what was not measured |
+| **Evidence** | Over 1,000 tests and 98 browser checks (`npm run verify:<name>`), on Linux, macOS and Windows in the workflow | "It works" is a command and its output, and every guide says what was not measured |
 
 Three small games made this way are [published](#built-with-this-engine). The engine is one maintainer and many agent sessions, a month old at 2.1.0: it is young, and it says so wherever something has not been run on a device.
 

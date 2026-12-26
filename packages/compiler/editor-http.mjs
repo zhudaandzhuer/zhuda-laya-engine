@@ -172,6 +172,7 @@ const contentType = (file) =>
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.webp': 'image/webp',
+    '.gif': 'image/gif',
     '.svg': 'image/svg+xml',
     '.mp3': 'audio/mpeg',
     '.wav': 'audio/wav',
@@ -180,7 +181,17 @@ const contentType = (file) =>
   })[path.extname(file).toLowerCase()] || 'application/octet-stream';
 
 /** Keep the realpath containment check shared by both editor hosts. */
-export async function respondStatic(root, requestPath, response, { projectAssets = false } = {}) {
+/**
+ * `projectAssets`: only the public files under `<root>/assets` (the model editor). `workspace`: any
+ * public file under `root` (the Prefab workbench, whose root is whatever directory was opened). Both keep
+ * dot files, backups and temporary saves private and refuse a link that leaves the root.
+ */
+export async function respondStatic(
+  root,
+  requestPath,
+  response,
+  { projectAssets = false, workspace = false } = {},
+) {
   try {
     let relative;
     try {
@@ -194,10 +205,14 @@ export async function respondStatic(root, requestPath, response, { projectAssets
     if (!inside(project, allowed)) throw fail(403, 'Asset root escapes project');
     if (projectAssets && (!relative.startsWith('assets/') || !publicAssetPath(relative)))
       throw fail(403, 'Private project path');
+    if (workspace && !publicAssetPath(relative)) throw fail(403, 'Private workspace path');
     const candidate = path.resolve(project, relative);
     if (!inside(allowed, candidate)) throw fail(403, 'Path escapes static root');
     const file = realPath(candidate);
-    if (!inside(allowed, file) || (projectAssets && !publicAssetPath(path.relative(project, file))))
+    if (
+      !inside(allowed, file) ||
+      ((projectAssets || workspace) && !publicAssetPath(path.relative(project, file)))
+    )
       throw fail(403, 'Private or escaping asset');
     if (!(await fsp.stat(file)).isFile()) throw fail(404, 'Not found');
     const bytes = await fsp.readFile(file);

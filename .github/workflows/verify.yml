@@ -71,6 +71,7 @@ jobs:
           EDITOR_RESPONSIVE_EVIDENCE_DIR=/tmp/zhuda-browser/editor/responsive npm run verify:prefab-editor-responsive
           EDITOR_EVIDENCE_DIR=/tmp/zhuda-browser/editor npm run verify:prefab-editor
           EDITOR_PLAY_EVIDENCE_DIR=/tmp/zhuda-browser/editor/play npm run verify:prefab-editor-play
+          EDITOR_WORKBENCH_EVIDENCE_DIR=/tmp/zhuda-browser/editor/workbench npm run verify:prefab-editor-workbench
       - name: Consumer runtime batches
         run: |
           FACTORY_OUT=/tmp/zhuda-browser/slot-foundation npm run verify:slot-foundation

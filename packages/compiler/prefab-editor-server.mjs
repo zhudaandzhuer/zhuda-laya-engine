@@ -13,8 +13,20 @@ import {
   createEditorAccess,
   respondStatic,
   publicAssetPath,
-  scriptJson,
 } from './editor-http.mjs';
+import {
+  assetKind,
+  resolveWorkspaceTarget,
+  listWorkspaceDirectory,
+  findStaticAssets,
+  resolveAssetIds,
+  findPrefabsByUuid,
+  suggestAssetId,
+  prefabUuid,
+  locateDropped,
+  pickNativePath,
+} from './editor-workspace.mjs';
+import { editorHtml } from './prefab-editor-page.mjs';
 export { resolveProjectFile } from './editor-http.mjs';
 
 const moduleDir = path.dirname(fileURLToPath(import.meta.url));
@@ -39,13 +51,32 @@ async function sha256File(file) {
   return hash.digest('hex');
 }
 
+const VALUE_OPTIONS = new Set([
+  '--project',
+  '--prefab',
+  '--asset',
+  '--host',
+  '--port',
+  '--engine-root',
+  '--preview-controller',
+]);
+
+/**
+ * `zhuda-prefab-editor [PATH]`: PATH is any directory (the workspace) or a .lh / .ls (its project is
+ * found from the file). With no PATH the workbench opens empty and waits for a drop or a typed path.
+ * `--project DIRECTORY --prefab RELATIVE` is the older, explicit form and means the same as before.
+ */
 export function parsePrefabEditorArgs(argv = process.argv.slice(2)) {
   const read = (name, fallback) => {
     const index = argv.indexOf(name);
     return index === -1 ? fallback : argv[index + 1];
   };
-  const project = path.resolve(read('--project', process.cwd()));
-  const prefab = read('--prefab');
+  const positional = argv.find(
+    (value, index) => !value.startsWith('--') && !VALUE_OPTIONS.has(argv[index - 1]),
+  );
+  const explicitProject = read('--project');
+  let project = explicitProject === undefined ? null : path.resolve(explicitProject);
+  let prefab = read('--prefab') ?? null;
   const host = read('--host', '127.0.0.1');
   const port = Number(read('--port', '8891'));
   const engineRoot = path.resolve(read('--engine-root', defaultEngineRoot));
@@ -55,20 +86,33 @@ export function parsePrefabEditorArgs(argv = process.argv.slice(2)) {
     (!previewController || previewController.startsWith('--'))
   )
     throw Error('--preview-controller needs a project-relative module path');
-  if (
-    !prefab ||
-    prefab.startsWith('/') ||
-    prefab.includes('\\') ||
-    prefab.split('/').some((part) => !part || part === '.' || part === '..')
-  ) {
-    throw Error(
-      'Use --prefab with a project-relative .lh or .ls path (for example assets/prefabs/rocket.lh)',
-    );
+  if (argv.includes('--prefab') && (!prefab || prefab.startsWith('--')))
+    throw Error('--prefab needs a .lh or .ls path');
+  if (positional !== undefined) {
+    if (project || prefab) throw Error('Give either a PATH, or --project with --prefab');
+    const target = resolveWorkspaceTarget(path.resolve(positional));
+    project = target.root;
+    prefab = target.prefab;
+  } else if (prefab && path.isAbsolute(prefab) && !project) {
+    const target = resolveWorkspaceTarget(prefab);
+    project = target.root;
+    prefab = target.prefab;
+  } else if (prefab) {
+    if (
+      prefab.startsWith('/') ||
+      prefab.includes('\\') ||
+      prefab.split('/').some((part) => !part || part === '.' || part === '..')
+    ) {
+      throw Error(
+        'Use --prefab with a project-relative .lh or .ls path (for example assets/prefabs/rocket.lh)',
+      );
+    }
+    if (!/\.(?:lh|ls)$/i.test(prefab)) throw Error('--prefab must point to a .lh or .ls file');
+    project ??= process.cwd();
   }
-  if (!/\.(?:lh|ls)$/i.test(prefab)) throw Error('--prefab must point to a .lh or .ls file');
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid --port');
   if (!host || host.includes('/') || host.includes(':')) throw Error('Invalid --host');
-  if (!fs.existsSync(project) || !fs.statSync(project).isDirectory())
+  if (project && (!fs.existsSync(project) || !fs.statSync(project).isDirectory()))
     throw Error(`Project does not exist: ${project}`);
   return {
     project,
@@ -104,7 +148,12 @@ export function validatePrefabHierarchy(value) {
     if (typeof node._$id !== 'string' || !node._$id) errors.push(`${nodePath}: _$id is required`);
     else if (ids.has(node._$id)) errors.push(`${nodePath}: _$id must be unique (${node._$id})`);
     else ids.add(node._$id);
-    if (typeof node._$type !== 'string' || !SUPPORTED_NODE_TYPES.has(node._$type))
+    // A nested Prefab (`_$prefab`: the uuid in the other file's .lh.meta) has no type of its own: the
+    // reference keeps its name and placement here and its content stays in the file it points at.
+    const reference =
+      node._$type === undefined && typeof node._$prefab === 'string' && node._$prefab;
+    if (reference && root) errors.push(`${nodePath}: the root cannot be a Prefab reference`);
+    if (!reference && (typeof node._$type !== 'string' || !SUPPORTED_NODE_TYPES.has(node._$type)))
       errors.push(`${nodePath}: unsupported _$type ${String(node._$type)}`);
     if (node.name !== undefined && (typeof node.name !== 'string' || node.name.includes('/')))
       errors.push(`${nodePath}: name must be a slash-free string`);
@@ -161,7 +210,12 @@ export function validatePrefabHierarchy(value) {
   return value;
 }
 
-async function readJson(file) {
+/**
+ * `strict` is the editing contract: anything the editor cannot write back safely is an error. A look at
+ * a file is lenient: what the hydrator can draw is shown, and the reasons it cannot be saved come back
+ * as `issues` (the page then opens it read-only).
+ */
+async function readJson(file, { strict = true } = {}) {
   let bytes;
   try {
     bytes = await fsp.readFile(file);
@@ -175,8 +229,72 @@ async function readJson(file) {
   } catch (error) {
     throw Error(`Invalid Prefab JSON: ${error.message}`);
   }
-  validatePrefabHierarchy(value);
-  return { value, bytes };
+  let issues = [];
+  try {
+    validatePrefabHierarchy(value);
+  } catch (error) {
+    if (strict || !value || typeof value !== 'object' || Array.isArray(value)) throw error;
+    issues = error.message
+      .split('\n')
+      .slice(1)
+      .map((line) => line.replace(/^- /, ''));
+  }
+  return { value, bytes, issues };
+}
+
+function collectReferences(node, ids, uuids) {
+  if (!node || typeof node !== 'object') return;
+  if (typeof node.skin === 'string') ids.push(node.skin);
+  for (const command of Array.isArray(node._gcmds) ? node._gcmds : [])
+    if (command && command._$type === 'DrawTextureCmd' && typeof command.textureId === 'string')
+      ids.push(command.textureId);
+  if (typeof node._$prefab === 'string' && node._$type === undefined) uuids.add(node._$prefab);
+  for (const child of Array.isArray(node._$child) ? node._$child : [])
+    collectReferences(child, ids, uuids);
+}
+
+/**
+ * Everything the page needs to draw one static asset: where its pictures are on disk, and the Prefabs it
+ * nests (by uuid), each with its own pictures. Bounded in depth and count; a cycle stops at its repeat.
+ */
+async function describeReferences(workspace, relative, value) {
+  const ids = [];
+  const uuids = new Set();
+  collectReferences(value, ids, uuids);
+  const assets = resolveAssetIds(workspace, relative, ids);
+  const linked = {};
+  let pending = [{ from: relative, uuids }];
+  for (let depth = 0; depth < 6 && pending.length; depth += 1) {
+    const next = [];
+    for (const { from, uuids: wanted } of pending) {
+      const missing = [...wanted].filter((uuid) => !(uuid in linked));
+      if (!missing.length) continue;
+      const found = findPrefabsByUuid(workspace, missing, { near: from });
+      for (const uuid of missing) {
+        const target = found[uuid];
+        if (!target || Object.keys(linked).length >= 200) {
+          linked[uuid] = null;
+          continue;
+        }
+        try {
+          const nested = await readJson(path.join(workspace, target), { strict: false });
+          const nestedIds = [];
+          const nestedUuids = new Set();
+          collectReferences(nested.value, nestedIds, nestedUuids);
+          linked[uuid] = {
+            path: target,
+            prefab: nested.value,
+            assets: resolveAssetIds(workspace, target, nestedIds),
+          };
+          if (nestedUuids.size) next.push({ from: target, uuids: nestedUuids });
+        } catch {
+          linked[uuid] = null;
+        }
+      }
+    }
+    pending = next;
+  }
+  return { assets, linked };
 }
 
 async function readRequestBody(request) {
@@ -199,18 +317,6 @@ function json(response, status, value) {
   });
   response.end(body);
 }
-
-const assetKind = (file) => {
-  const extension = path.extname(file).toLowerCase();
-  if (extension === '.lh') return 'prefab';
-  if (extension === '.ls') return 'scene';
-  if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'].includes(extension)) return 'image';
-  if (['.mp3', '.wav', '.ogg', '.m4a'].includes(extension)) return 'audio';
-  if (['.glb', '.gltf', '.fbx', '.obj'].includes(extension)) return 'model';
-  if (['.json', '.txt', '.csv', '.atlas', '.skel', '.css', '.ts', '.js'].includes(extension))
-    return 'text';
-  return 'file';
-};
 
 /**
  * Return metadata for the consumer's assets/ tree without exposing files
@@ -258,36 +364,11 @@ function selectedPrefabPath(project, urlOrPath, fallback) {
     typeof urlOrPath === 'string'
       ? urlOrPath
       : urlOrPath.searchParams.get('prefab') || urlOrPath.searchParams.get('asset') || fallback;
-  if (!requested || !/\.(?:lh|ls)$/i.test(requested))
+  if (!requested) throw Error('Select a .lh Prefab or a .ls Scene of the workspace');
+  if (!/\.(?:lh|ls)$/i.test(requested))
     throw Error('Selected asset must be a project-relative .lh or .ls file');
   const file = resolveProjectFile(project, requested, { mustExist: true });
   return { file, path: path.relative(project, file).split(path.sep).join('/') };
-}
-
-function editorHtml(engineFiles, assetPath, token) {
-  const tags = engineFiles
-    .map((file) => `<script src="/__editor/engine/${file}"></script>`)
-    .join('\n');
-  const isScene = /\.ls$/i.test(assetPath);
-  const assetLabel = isScene ? 'Scene' : 'Prefab';
-  const css = `
-:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2c;--line:#263858;--text:#e6edf7;--muted:#9db0c9;--accent:#63d8cf;--danger:#ff8f9c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;width:100%;height:100vh;height:100dvh;min-width:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);container-type:inline-size;container-name:editor}
-button,input,select{font:inherit;color:inherit;background:#0c1424;border:1px solid var(--line);border-radius:6px;padding:7px 9px}button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
-.top{min-height:54px;display:flex;flex-wrap:wrap;align-items:center;min-width:0;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:#0e172a}.top h1{font-size:16px;margin:0 12px 0 0;color:var(--accent);min-width:0;max-width:100%;overflow-wrap:anywhere;flex:0 1 auto}.top .path{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 0;min-width:0}.top button{flex:0 0 auto;max-width:100%}.status{flex:1 1 130px;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:right;color:var(--muted)}.status.dirty{color:#ffd17a}.status.error{color:var(--danger)}.play-mode #play{border-color:var(--accent);color:var(--accent)}.play-mode #tree,.play-mode #asset-files{pointer-events:none;opacity:.6}.play-mode .selection-box,.play-mode .anchor-marker{display:none!important}
-.layout{min-width:0;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(180px,22%) minmax(0,1fr) minmax(230px,25%);grid-template-rows:minmax(120px,1fr) minmax(120px,22%);gap:10px;padding:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;min-width:0;min-height:0;overflow:auto}.panel h2{font-size:13px;color:var(--accent);margin:0;padding:12px;border-bottom:1px solid var(--line)}#tree{padding:8px}.tree-node{padding:6px 8px;margin:2px 0;border-radius:5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tree-node:hover{background:#192743}.tree-node.selected{background:#16434c;color:#fff}.tree-node .type{color:var(--muted);font-size:11px;margin-left:5px}
-.stage-panel{container-type:size;container-name:stage;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:12px;background:repeating-conic-gradient(#121c30 0 25%,#0e1728 0 50%) 0/24px 24px}.stage-shell{box-sizing:content-box;position:relative;box-shadow:0 12px 35px #0008;border:1px solid #38527a;background:#0b1220;flex:0 0 auto}/* The runtime owns logical canvas sizing and the backing-to-CSS transform. */
-#stage{position:relative;width:100%;height:100%;overflow:hidden}.stage-shell canvas{display:block;max-width:none;max-height:none}.selection-box{position:absolute;border:1px dashed var(--accent);pointer-events:none;display:none}.anchor-marker{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);border:1px solid #ffd166;border-radius:50%;box-shadow:0 0 0 3px #ffd16633;pointer-events:none;display:none;z-index:2}.anchor-marker::before,.anchor-marker::after{content:"";position:absolute;background:#ffd166}.anchor-marker::before{left:5px;top:-5px;width:1px;height:21px}.anchor-marker::after{left:-5px;top:5px;width:21px;height:1px}.anchor-marker span{position:absolute;left:12px;top:-17px;color:#ffd166;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}.stage-help{width:min(800px,100%);padding:8px;color:var(--muted);font-size:12px;text-align:center}.inspector{padding-bottom:18px}.inspector .empty{padding:14px;color:var(--muted)}.field{display:grid;grid-template-columns:1fr minmax(90px,1fr);gap:8px;align-items:center;padding:7px 12px}.field label{color:var(--muted);font-size:12px}.field input[type=checkbox]{justify-self:start;width:18px;height:18px}.field input,.field select{width:100%;min-width:0}.note{margin:10px 12px;padding:9px;border:1px solid #3d4d6d;border-radius:6px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.error{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 12px;color:var(--danger)}code{color:#9be9df}
-.asset-panel{grid-column:1/-1;grid-row:2;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}.asset-panel h2{display:inline-block;border:0;padding:9px 12px}.asset-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-width:0}.asset-count{padding:0 12px;color:var(--muted);font:11px ui-monospace,SFMono-Regular,Menlo,monospace}.asset-body{display:grid;grid-template-columns:minmax(0,26%) minmax(0,1fr);min-width:0;min-height:0}.asset-folders{padding:6px;overflow:auto;border-right:1px solid var(--line)}.asset-folder{display:block;width:100%;padding:6px 8px;border:0;border-radius:5px;background:transparent;color:var(--muted);text-align:left;cursor:pointer;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asset-folder:hover,.asset-folder.selected{background:#16434c;color:#fff}.asset-folder .folder-icon{display:inline-block;width:16px;color:#ffd166}.asset-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr));align-content:start;gap:7px;padding:7px;overflow:auto}.asset-card{display:grid;grid-template-columns:30px minmax(0,1fr);gap:7px;align-items:center;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;background:#0c1424;color:var(--text);text-align:left;cursor:pointer}.asset-card:hover,.asset-card.selected{border-color:var(--accent);background:#16434c}.asset-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:5px;background:#182743;color:#ffd166;font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace}.asset-icon.prefab{color:#63d8cf}.asset-icon.image{color:#ffd166}.asset-icon.scene{color:#c49cff}.asset-icon.audio{color:#ff9ac0}.asset-meta{min-width:0}.asset-name,.asset-detail{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asset-name{font-size:11px}.asset-detail{margin-top:2px;color:var(--muted);font:10px ui-monospace,SFMono-Regular,Menlo,monospace}.asset-empty{grid-column:1/-1;align-self:center;justify-self:center;color:var(--muted);font-size:12px}
-/* Query the editor's actual width as well as the browser viewport: it can be
-   embedded in a split pane without an outer window resize. */
-@container editor (max-width:1100px){.top h1{font-size:14px}.top .path{display:none}.layout{grid-template-columns:minmax(150px,22%) minmax(0,1fr) minmax(200px,25%);gap:6px;padding:6px}.stage-panel{padding:8px}.field{grid-template-columns:minmax(0,1fr)}}
-@container editor (max-width:900px){.layout{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:max(120px,55%) max(180px,42dvh) max(160px,28dvh);overflow:auto;align-content:start}.layout>.panel:first-child{grid-column:1;grid-row:2}.stage-panel{grid-column:1/-1;grid-row:1}.inspector{grid-column:2;grid-row:2}.asset-panel{grid-column:1/-1;grid-row:3}.stage-help{display:none}.top{gap:6px;padding:6px 8px}.top button{padding:6px 8px}.status{font-size:12px}}
-@container stage (max-height:180px){.stage-help{display:none}}
-.agent-view .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}.agent-view .layout>.panel:not(.stage-panel){display:none}.agent-view .stage-panel{grid-column:1;grid-row:1;padding:10px}.agent-view .stage-help{display:none}.agent-view .top .path{display:none}.agent-view .top h1{flex:1 1 180px;margin-right:0}
-
-`;
-  return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zhuda ${assetLabel} Editor</title><style>${css}</style></head><body><header class="top"><h1>豬大 ${assetLabel} Editor</h1><div class="path" id="path">Loading…</div><button id="play" disabled title="Loading preview controller">▶ Play</button><button id="agent-view" title="Fit the canvas for an agent screenshot">Agent View</button><button id="undo" title="Undo">↶ Undo</button><button id="redo" title="Redo">↷ Redo</button><button id="reload">Reload</button><button id="save">Save</button><div class="status" id="status">Loading…</div></header><main class="layout"><section class="panel"><h2>Hierarchy</h2><div id="tree"></div><div class="note">編輯目前選定的 ${assetPath.endsWith('.ls') ? '.ls Scene' : '.lh Prefab'}。預覽使用真正的 Zhuda/Laya runtime；拖曳座標以設計像素計算。</div></section><section class="panel stage-panel"><div class="stage-shell" id="stage-shell"><div id="stage"></div><div id="selection-box" class="selection-box"></div><div id="anchor-marker" class="anchor-marker"><span>anchor</span></div></div><div class="stage-help">拖曳選定節點移動位置。選取框會包住節點實際 bounds；黃色十字是 anchor/pivot。按 Save 寫回原始 ${assetPath.endsWith('.ls') ? '.ls' : '.lh'}，編輯器會先驗證並留下 .bak 備份。</div></section><section class="panel inspector"><h2>Inspector</h2><div id="inspector"><div class="empty">選擇一個節點開始編輯。</div></div><div id="error" class="error" role="alert"></div></section><section class="panel asset-panel" aria-label="Project Assets"><div class="asset-head"><h2>Assets</h2><span id="asset-count" class="asset-count">Loading…</span></div><div class="asset-body"><nav id="asset-folders" class="asset-folders" aria-label="Asset folders"></nav><section id="asset-files" class="asset-files" aria-label="Asset files"></section></div></section></main><script>window.__ZHUDA_EDITOR_TOKEN__=${scriptJson(token)};window.__ZHUDA_EDITOR_ENGINE_FILES__=${scriptJson(engineFiles)};</script>${tags}<script type="module" src="/__editor/editor.js"></script></body></html>`;
 }
 
 // Share the same public SDK module between the editor and consumer controller.
@@ -373,9 +454,17 @@ export async function createPrefabEditorServer({
   previewController,
   previewTimeoutMs = 15000,
   allowRemote = false,
+  locateRoots,
+  pickPath = pickNativePath,
 } = {}) {
-  const project = realPath(projectRoot || process.cwd());
-  const initialSelection = selectedPrefabPath(project, String(prefab), String(prefab));
+  // The workspace is whatever directory the artist points at; it can change while the server runs.
+  // A selection is a workspace-relative .lh / .ls. Both are null in an empty workbench.
+  let project = projectRoot ? realPath(projectRoot) : null;
+  let selection = null;
+  if (prefab !== undefined && prefab !== null) {
+    if (!project) project = realPath(process.cwd());
+    selection = selectedPrefabPath(project, String(prefab), String(prefab));
+  }
   const engine = realPath(engineRoot);
   const engineLibRoot = path.join(engine, 'vendor', 'laya-3.4.2', 'libs');
   const engineFiles = PREFAB_EDITOR_ENGINE_FILES;
@@ -385,45 +474,210 @@ export async function createPrefabEditorServer({
   const editorBundle = bundle ?? (await buildPrefabEditorBundle({ engineRoot: engine }));
   if (!Number.isSafeInteger(previewTimeoutMs) || previewTimeoutMs < 1 || previewTimeoutMs > 60000)
     throw Error('Invalid preview timeout');
-  const controller = await buildPrefabEditorController({ projectRoot: project, previewController });
+  // An explicit --preview-controller that fails to build is a start-up error, as before; a workspace
+  // opened later only reports its own zhuda.editor.* problem and keeps Play off.
+  let controller = project
+    ? await buildPrefabEditorController({ projectRoot: project, previewController })
+    : null;
+  let controllerError = '';
   const sdkFile = path.join(engine, 'dist', 'sdk', 'zhuda-laya-engine.esm.js');
   if (!fs.existsSync(sdkFile))
     throw Error('Editor SDK bundle missing; run npm run build in the engine');
-  const initial = await readJson(initialSelection.file);
-  let revision = sha256(initial.bytes);
+  // A file the editor cannot write back safely still opens (read-only), so starting on it is not an error.
+  let revision = selection ? sha256((await readJson(selection.file, { strict: false })).bytes) : '';
   const history = [];
   const addHistory = (bytes) => {
     history.push(bytes);
     while (history.length > Math.max(1, historyLimit)) history.shift();
   };
   const access = createEditorAccess(host, { allowRemote });
+  // A remote session edits the project it was started on and nothing else on the machine.
+  const canSwitch = !access.remote;
+  const needWorkspace = () => {
+    if (!project) throw Error('Open a directory, a .lh Prefab or a .ls Scene first');
+    return project;
+  };
+  // A page names the workspace it was opened on. When another window has moved the server to a different
+  // directory since, the same relative path would be another file: refuse instead of touching it.
+  const sameWorkspace = (claimed) => {
+    if (typeof claimed !== 'string' || !claimed || !project) return;
+    const same =
+      process.platform === 'win32'
+        ? claimed.toLowerCase() === project.toLowerCase()
+        : claimed === project;
+    if (!same)
+      throw Object.assign(
+        Error(`The workspace is now ${project}, not ${claimed}; reload this page to continue`),
+        { status: 409 },
+      );
+  };
+  const workspaceState = (extra = {}) => ({
+    root: project,
+    prefab: selection?.path ?? null,
+    canSwitch,
+    separator: path.sep,
+    ...extra,
+  });
+  const openWorkspace = async (target) => {
+    if (!canSwitch)
+      throw Error('The workspace cannot be changed in a remote (--allow-remote) session');
+    const changed = target.root !== project;
+    project = target.root;
+    selection = target.prefab ? selectedPrefabPath(project, target.prefab, target.prefab) : null;
+    if (changed) {
+      history.length = 0;
+      revision = '';
+      controllerError = '';
+      try {
+        controller = await buildPrefabEditorController({ projectRoot: project });
+      } catch (error) {
+        controller = null;
+        controllerError = error instanceof Error ? error.message : String(error);
+      }
+    }
+    return workspaceState({ reason: target.reason });
+  };
   const server = http.createServer(async (request, response) => {
     try {
       const url = access.validate(request, response);
-      if (url.pathname === '/api/editor' && request.method === 'GET') {
+      const route = `${request.method} ${url.pathname}`;
+      if (route === 'GET /api/editor') {
         json(response, 200, {
           previewController: controller ? { path: controller.path, url: controller.url } : null,
+          previewControllerError: controllerError || null,
           previewTimeoutMs,
         });
         return;
       }
-      if (url.pathname === '/api/prefab' && request.method === 'GET') {
-        const selection = selectedPrefabPath(project, url, initialSelection.path);
-        const current = await readJson(selection.file);
+      if (route === 'GET /api/workspace') {
+        json(response, 200, workspaceState());
+        return;
+      }
+      if (route === 'POST /api/workspace/open') {
+        const body = JSON.parse(await readRequestBody(request));
+        // `root` (with an optional workspace-relative `prefab`) names the workspace itself; `path` is
+        // whatever the artist gave, and a .lh / .ls then finds its own workspace.
+        let target;
+        if (typeof body?.root === 'string') {
+          target = resolveWorkspaceTarget(body.root);
+          if (target.prefab) throw Error('A workspace is a directory');
+          if (typeof body.prefab === 'string' && body.prefab) target.prefab = body.prefab;
+        } else target = resolveWorkspaceTarget(body?.path);
+        json(response, 200, await openWorkspace(target));
+        return;
+      }
+      if (route === 'POST /api/workspace/up') {
+        const current = needWorkspace();
+        const parent = path.dirname(current);
+        if (parent === current) throw Error('This is already the top of the drive');
+        const kept = selection
+          ? path.relative(parent, selection.file).split(path.sep).join('/')
+          : null;
+        json(response, 200, await openWorkspace({ root: parent, prefab: kept, reason: 'parent' }));
+        return;
+      }
+      if (route === 'POST /api/workspace/locate') {
+        if (!canSwitch)
+          throw Error('The workspace cannot be changed in a remote (--allow-remote) session');
+        const body = JSON.parse(await readRequestBody(request));
+        const hints = [project, ...(Array.isArray(body?.hints) ? body.hints.slice(0, 12) : [])];
+        json(response, 200, await locateDropped(body, { hints, roots: locateRoots }));
+        return;
+      }
+      if (route === 'POST /api/workspace/pick') {
+        if (!canSwitch)
+          throw Error('The workspace cannot be changed in a remote (--allow-remote) session');
+        const body = JSON.parse(await readRequestBody(request));
+        json(response, 200, { path: await pickPath(body?.kind === 'file' ? 'file' : 'directory') });
+        return;
+      }
+      if (route === 'GET /api/tree') {
+        json(
+          response,
+          200,
+          await listWorkspaceDirectory(needWorkspace(), url.searchParams.get('dir') || ''),
+        );
+        return;
+      }
+      if (route === 'POST /api/resolve') {
+        // What the page needs to put something new into the open Prefab without touching the disk:
+        // where typed picture ids lead, the id to write for a picture of the workspace, and the uuid
+        // and content of a Prefab that is to be nested by reference.
+        const workspace = needWorkspace();
+        const body = JSON.parse(await readRequestBody(request));
+        sameWorkspace(body?.root);
+        const selected = selectedPrefabPath(
+          workspace,
+          typeof body?.path === 'string' ? body.path : selection?.path,
+          selection?.path,
+        );
+        const strings = (value, limit) =>
+          (Array.isArray(value) ? value : [])
+            .filter((item) => typeof item === 'string' && item)
+            .slice(0, limit);
+        const answer = {
+          assets: resolveAssetIds(workspace, selected.path, strings(body?.ids, 500)),
+          ids: {},
+          prefabs: {},
+        };
+        for (const file of strings(body?.files, 50)) {
+          try {
+            answer.ids[file] = suggestAssetId(workspace, selected.path, file);
+          } catch {
+            answer.ids[file] = null;
+          }
+        }
+        for (const nested of strings(body?.prefabs, 20)) {
+          try {
+            const target = selectedPrefabPath(workspace, nested, nested);
+            if (!/\.lh$/i.test(target.path)) throw Error('Only a .lh Prefab can be nested');
+            const uuid = prefabUuid(workspace, target.path);
+            if (!uuid) throw Error(`${target.path} has no .meta uuid, so nothing can refer to it`);
+            const content = await readJson(target.file, { strict: false });
+            answer.prefabs[nested] = {
+              uuid,
+              path: target.path,
+              prefab: content.value,
+              ...(await describeReferences(workspace, target.path, content.value)),
+            };
+          } catch (error) {
+            answer.prefabs[nested] = {
+              error: error instanceof Error ? error.message : String(error),
+            };
+          }
+        }
+        json(response, 200, answer);
+        return;
+      }
+      if (route === 'GET /api/statics') {
+        json(response, 200, findStaticAssets(needWorkspace()));
+        return;
+      }
+      if (route === 'GET /api/prefab') {
+        const workspace = needWorkspace();
+        sameWorkspace(url.searchParams.get('root'));
+        const selected = selectedPrefabPath(workspace, url, selection?.path);
+        const current = await readJson(selected.file, { strict: false });
+        selection = selected;
         revision = sha256(current.bytes);
         json(response, 200, {
           prefab: current.value,
           revision,
-          path: selection.path,
-          backup: `${selection.path}.bak`,
+          path: selected.path,
+          file: selected.file,
+          backup: `${selected.path}.bak`,
+          editable: current.issues.length === 0,
+          issues: current.issues,
+          ...(await describeReferences(workspace, selected.path, current.value)),
         });
         return;
       }
-      if (url.pathname === '/api/assets' && request.method === 'GET') {
-        json(response, 200, { root: 'assets', entries: await scanProjectAssets(project) });
+      if (route === 'GET /api/assets') {
+        json(response, 200, { root: 'assets', entries: await scanProjectAssets(needWorkspace()) });
         return;
       }
-      if (url.pathname === '/api/save' && request.method === 'POST') {
+      if (route === 'POST /api/save') {
+        const workspace = needWorkspace();
         const body = JSON.parse(await readRequestBody(request));
         if (
           !body ||
@@ -432,12 +686,13 @@ export async function createPrefabEditorServer({
           !body.prefab
         )
           throw Error('Save requires baseRevision and prefab');
-        const selection = selectedPrefabPath(
-          project,
-          typeof body.path === 'string' ? body.path : initialSelection.path,
-          initialSelection.path,
+        sameWorkspace(body.root);
+        const selected = selectedPrefabPath(
+          workspace,
+          typeof body.path === 'string' ? body.path : selection?.path,
+          selection?.path,
         );
-        const current = await readJson(selection.file);
+        const current = await readJson(selected.file, { strict: false });
         const currentRevision = sha256(current.bytes);
         if (body.baseRevision !== currentRevision) {
           json(response, 409, {
@@ -451,12 +706,13 @@ export async function createPrefabEditorServer({
         const nextRevision = sha256(nextBytes);
         if (nextRevision === currentRevision) {
           revision = currentRevision;
-          json(response, 200, { saved: false, revision, path: selection.path });
+          json(response, 200, { saved: false, revision, path: selected.path });
           return;
         }
         addHistory(current.bytes);
-        const backup = `${selection.file}.bak`;
-        const temporary = `${selection.file}.tmp-${process.pid}-${Date.now()}`;
+        // The write lands on the real file: a temporary sibling, synced, then renamed over it.
+        const backup = `${selected.file}.bak`;
+        const temporary = `${selected.file}.tmp-${process.pid}-${Date.now()}`;
         await fsp.writeFile(backup, current.bytes, { flag: 'w' });
         const handle = await fsp.open(temporary, 'w');
         try {
@@ -465,23 +721,24 @@ export async function createPrefabEditorServer({
         } finally {
           await handle.close();
         }
-        await fsp.rename(temporary, selection.file);
+        await fsp.rename(temporary, selected.file);
         revision = nextRevision;
         json(response, 200, {
           saved: true,
           revision,
-          path: selection.path,
-          backup: path.relative(project, backup).split(path.sep).join('/'),
+          path: selected.path,
+          file: selected.file,
+          backup: path.relative(workspace, backup).split(path.sep).join('/'),
         });
         return;
       }
-      if (url.pathname === '/api/history' && request.method === 'GET') {
+      if (route === 'GET /api/history') {
         json(response, 200, { available: history.length, revision });
         return;
       }
       if (url.pathname === '/' || url.pathname === '/index.html') {
-        const selection = selectedPrefabPath(project, url, initialSelection.path);
-        const html = editorHtml(engineFiles, selection.path, access.token);
+        const requested = url.searchParams.get('prefab') || url.searchParams.get('asset');
+        const html = editorHtml(engineFiles, requested || selection?.path || '', access.token);
         response.writeHead(200, {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-store',
@@ -517,9 +774,10 @@ export async function createPrefabEditorServer({
         );
         return;
       }
-      if (url.pathname.startsWith('/__project/')) {
+      if (url.pathname.startsWith('/__project/') && project) {
+        // Any public file of the workspace: a Prefab's pictures are wherever its project keeps them.
         await respondStatic(project, url.pathname.slice('/__project/'.length), response, {
-          projectAssets: true,
+          workspace: true,
         });
         return;
       }
@@ -547,8 +805,12 @@ export async function createPrefabEditorServer({
     token: access.token,
     remote: access.remote,
     startQuery: access.startQuery,
-    projectRoot: project,
-    prefabFile: initialSelection.file,
+    get projectRoot() {
+      return project;
+    },
+    get prefabFile() {
+      return selection?.file ?? null;
+    },
     engineRoot: engine,
     revision: () => revision,
     history,
@@ -557,7 +819,7 @@ export async function createPrefabEditorServer({
 
 const launched = cliMain(
   import.meta.url,
-  'Usage: zhuda-prefab-editor --project DIRECTORY --prefab assets/FILE.lh [--host HOST] [--port PORT] [--preview-controller MODULE] [--allow-remote]',
+  'Usage: zhuda-prefab-editor [DIRECTORY | FILE.lh | FILE.ls] [--project DIRECTORY --prefab assets/FILE.lh] [--host HOST] [--port PORT] [--preview-controller MODULE] [--allow-remote]',
 );
 if (launched) {
   try {
@@ -571,7 +833,11 @@ if (launched) {
       console.warn(
         '[Zhuda Prefab Editor] --allow-remote: anyone holding this URL can edit project files. Do not share it.',
       );
-    console.log(`[Zhuda Prefab Editor] editing ${args.prefab}`);
+    console.log(
+      editor.projectRoot
+        ? `[Zhuda Prefab Editor] workspace ${editor.projectRoot}${args.prefab ? `, editing ${args.prefab}` : ''}`
+        : '[Zhuda Prefab Editor] no workspace yet: drop a directory or a .lh / .ls on the page, or type its path',
+    );
     const stop = async () => {
       await editor.close();
       process.exit(0);

@@ -16,13 +16,14 @@ includes fixed URLs, SRI, 2D/3D HTML templates and sandbox limits. The existing
 consumer/Prefab/device gates still apply to a complete game.
 
 For artists who need to adjust a consumer-owned 2D `.lh` Prefab or `.ls` Scene, start the
-engine's local Web editor with
-`npx zhuda-prefab-editor --project /absolute/game --prefab assets/prefabs/item.lh`.
-It uses the real Zhuda/Laya canvas, a named hierarchy, common 2D properties,
-design-pixel dragging, undo/redo, revision-checked saves and a `.bak` backup.
-The lower Assets workspace scans the consumer `assets/` tree, shows folders and
-file cards with metadata, and opens `.lh`/`.ls` cards in the same editor so the
-preview, hierarchy and Inspector always follow the selected source.
+engine's local Web editor with `npx zhuda-prefab-editor` (empty), with a
+directory, or with one file: `npx zhuda-prefab-editor /absolute/game/assets/prefabs/item.lh`.
+Any directory typed, dropped or picked in the page becomes the workspace, and a
+dropped `.lh` / `.ls` finds its own project; files are opened and saved where
+they are, never copied. It uses the real Zhuda/Laya canvas on a one-screen
+page with folding floating panels: a named hierarchy and the workspace tree on
+the left, the Inspector on the right, with common 2D properties, design-pixel
+dragging, undo/redo, revision-checked saves and a `.bak` backup.
 See [Web Static Asset Editor](prefab-editor.md). For the same workflow on a
 consumer-owned self-contained `.glb`/`.gltf`, run
 `npx zhuda-model-editor --project /absolute/game --asset assets/models/item.glb`.
