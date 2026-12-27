@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { runConsumerBuild, archiveConsumer } from '../packages/compiler/consumer-build.mjs';
+import { testZip } from '../scripts/lib/zip-check.mjs';
 const engineRoot = path.resolve(import.meta.dirname, '..');
 test('independent consumer preserves source hashes and its DOM/CSS; archive is a real valid ZIP', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'zhuda-consumer-'));
@@ -84,7 +84,9 @@ test('independent consumer preserves source hashes and its DOM/CSS; archive is a
     assert.equal(fs.existsSync(path.join(root, 'dist/web/assets/raw/source.mp4')), false);
     assert.ok(r.orderedLibraries.includes('laya.ui.js'));
     assert.ok(!fs.readdirSync(path.join(root, 'dist/web')).includes('preview.html'));
-    execFileSync('unzip', ['-t', path.join(root, 'dist/game.zip')]);
+    // Every entry inflates to its size and CRC-32, and the archive holds the web payload.
+    const zipped = testZip(path.join(root, 'dist/game.zip'));
+    assert.ok(zipped.names.includes('index.html'), zipped.names.join(' '));
     // The Basis transcoder for KTX 2 textures is carried only when asked for, with its licence.
     const basisDir = path.join(root, 'dist/web/libs/basis'),
       basisNotice = path.join(root, 'dist/web/zhuda-notices/BASIS-LICENSE.txt');

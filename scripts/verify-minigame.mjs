@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { initConsumer } from '../packages/compiler/zhuda-init.mjs';
 import { importFile, linkDirectory, runNpm } from './lib/node-tools.mjs';
+import { testZip } from './lib/zip-check.mjs';
 
 const engine = path.resolve(import.meta.dirname, '..');
 const root = path.resolve(process.env.MINIGAME_OUT || '/tmp/zhuda-minigame-acceptance');
@@ -105,7 +106,7 @@ for (const { name: target } of platforms) {
       target,
       toolchainRoot: toolchain.root,
     });
-    execFileSync('unzip', ['-t', path.join(path.dirname(report.output), 'game.zip')]);
+    testZip(path.join(path.dirname(report.output), 'game.zip'));
     results.push({ target, packaging: 'PASS', hostRuntime: 'UNAVAILABLE', report });
     console.log('PASS ' + target + ' ' + report.mainBytes + ' bytes');
   } catch (error) {

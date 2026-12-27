@@ -98,6 +98,7 @@ Windows.
 | GFX-06                 | Implemented within scope; the highlight size held to a truth taken under the game's sun               | [task](gfx-06-task.md), [verification](gfx-06-verification.md)   |
 | QA-01..04              | QA-01..03 implemented (QA-01: a session's first frames, not the mounts); QA-04 not reproduced         | [task](qa-task.md), [verification](qa-verification.md)           |
 | CI-01                  | Implemented within scope; macOS and Windows (spaces + CJK) consumer batches on every push, green      | [task](ci-01-task.md), [verification](ci-01-verification.md)     |
+| CI-02                  | Implemented within scope; the archive check runs in Node, with no `unzip` on the runner               | [task](ci-02-task.md), [verification](ci-02-verification.md)     |
 | DEP-01                 | Implemented within scope; 0 advisories; desktop host on Electron 45.3.3 installs and verifies         | [task](dep-01-task.md), [verification](dep-01-verification.md)   |
 
 Found while verifying: on that host the SSH job context (session 0) is not
