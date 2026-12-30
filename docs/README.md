@@ -75,6 +75,7 @@ several games share; `npm run verify:library` checks it against this checkout.
 ### Assets
 
 - [Asset loading boundary](asset-loading.md)
+- [Asset vault and safe release protection](asset-vault.md)
 - [KTX 2 / Basis textures](basis-textures.md)
 - [Procedural assets](procedural-assets.md)
 

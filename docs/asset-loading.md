@@ -26,7 +26,9 @@ const glb = await assets.load("vehicles/s800.glb", {
 `createProviderAssetCache` adapts a provider to `ZhudaAssetCache`, retaining
 shared in-flight requests, per-caller cancellation, bounded idle ownership and
 explicit destruction. Chunk bytes are an optional delivery format through this
-same seam; no encrypted/WASM vault is shipped.
+same seam; for optional release-time binary asset vaulting (`.glb` -> `.zmesh`,
+`.mp3` -> `.zfx`) and browser-safe JS obfuscation through the same `AssetProvider`
+boundary, see [Asset vault and safe release protection](asset-vault.md).
 
 ```ts
 const assets = new ChunkedAssetProvider({

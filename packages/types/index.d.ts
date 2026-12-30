@@ -44,6 +44,7 @@ export * from './procedural/index.js';
 export * from './film/index.js';
 export * from './terrain/index.js';
 export * from './shaders/index.js';
+export * from './security/index.js';
 export type * from './editor-preview.js';
 export type * from './zhuda-audio.js';
 export type * from './zhuda-branding.js';

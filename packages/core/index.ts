@@ -42,6 +42,7 @@ export * from './film/index.ts';
 
 export * from './terrain/index';
 export * from './shaders/index';
+export * from './security/index.ts';
 
 export type * from '../types/editor-preview.ts';
 export type * from '../types/zhuda-audio.ts';
